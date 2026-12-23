@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>车载中音单元逆向分析系统 V80</title>
+    <title>车载中音单元逆向分析系统 V84</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
@@ -45,7 +45,6 @@
             font-size: 1.35rem;
             letter-spacing: 0.8px;
         }
-        
         .header-sub-wrap {
             text-align: center;
             position: relative;
@@ -79,9 +78,7 @@
             color: #cbd5e1;
             backdrop-filter: blur(5px);
         }
-        .header-sub-wrap:hover .popover-math {
-            display: block;
-        }
+        .header-sub-wrap:hover .popover-math { display: block; }
         .popover-math code {
             font-family: Consolas, Monaco, monospace;
             color: #38bdf8;
@@ -102,7 +99,6 @@
             margin-top: 8px;
             margin-bottom: 3px;
         }
-
         .section-title {
             font-size: 0.78rem;
             font-weight: 700;
@@ -141,7 +137,6 @@
             outline: none;
             border-color: var(--accent);
         }
-
         .vol-hero-card {
             grid-column: span 3;
             background: rgba(37, 115, 167, 0.12);
@@ -169,7 +164,6 @@
             grid-template-columns: 1.2fr 0.9fr;
             gap: 10px;
         }
-
         .toggle-box {
             background: rgba(0,0,0,0.2);
             border: 1px dashed var(--border);
@@ -193,13 +187,11 @@
             color: var(--text-sub);
             cursor: pointer;
         }
-
         .tip-hint {
             font-size: 0.71rem;
             margin-top: 4px;
             line-height: 1.35;
         }
-
         .btn-group {
             display: grid;
             grid-template-columns: 2fr 1fr;
@@ -217,9 +209,7 @@
             cursor: pointer;
             letter-spacing: 0.4px;
         }
-        .btn-run:hover {
-            background: var(--accent-hover);
-        }
+        .btn-run:hover { background: var(--accent-hover); }
         .btn-export {
             padding: 13px;
             background: var(--panel);
@@ -231,11 +221,7 @@
             cursor: pointer;
             display: none;
         }
-        .btn-export:hover {
-            background: #364e65;
-        }
-
-        /* 顶部仪表区 */
+        .btn-export:hover { background: #364e65; }
         .ribbon-card {
             background: var(--panel);
             border-radius: 6px;
@@ -265,7 +251,6 @@
             font-family: monospace;
             letter-spacing: 0.3px;
         }
-
         .gauge-area {
             position: relative;
             width: 100%;
@@ -285,7 +270,6 @@
             border: 1px solid rgba(255,255,255,0.15);
             box-sizing: border-box;
         }
-
         .pointer-assembly {
             position: absolute;
             top: -34px;
@@ -347,11 +331,6 @@
             font-size: 0.76rem;
             line-height: 1.6;
         }
-        details.model-details { margin-top: 10px; }
-        details.model-details summary { cursor: pointer; color: var(--text-sub); font-size: 0.74rem; }
-        details.model-details:not([open]) > :not(summary) { display: none; }
-        details.model-details summary { list-style-position: inside; }
-
         .scale-ruler {
             position: relative;
             width: 100%;
@@ -365,16 +344,8 @@
             flex-direction: column;
             align-items: center;
         }
-        .ruler-mark-major {
-            width: 1px;
-            height: 8px;
-            background: #cbd5e1;
-        }
-        .ruler-mark-minor {
-            width: 1px;
-            height: 4px;
-            background: #64748b;
-        }
+        .ruler-mark-major { width: 1px; height: 8px; background: #cbd5e1; }
+        .ruler-mark-minor { width: 1px; height: 4px; background: #64748b; }
         .ruler-val {
             font-size: 0.68rem;
             font-family: monospace;
@@ -382,7 +353,6 @@
             margin-top: 3px;
             white-space: nowrap;
         }
-
         .bounds-card-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -412,10 +382,9 @@
         }
         .bound-card-desc {
             font-size: 0.65rem;
-            color: #7f8c8d;
+            color: #94a3b8;
             line-height: 1.35;
         }
-
         .slope-table-box {
             margin-top: 15px;
             background: rgba(0,0,0,0.22);
@@ -452,7 +421,6 @@
             font-weight: bold;
             background: rgba(56, 189, 248, 0.12);
         }
-
         .analysis-block {
             background: rgba(0,0,0,0.22);
             border-radius: 4px;
@@ -462,7 +430,6 @@
             font-size: 0.82rem;
             line-height: 1.65;
         }
-
         .tag-row {
             display: flex;
             gap: 8px;
@@ -478,7 +445,6 @@
             color: #fff;
             font-weight: 600;
         }
-
         .eval-section {
             background: var(--panel);
             border-radius: 6px;
@@ -494,6 +460,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         .eval-tag {
             font-size: 0.7rem;
@@ -502,7 +470,6 @@
             padding: 2px 6px;
             border-radius: 3px;
         }
-
         .review-item {
             background: rgba(0,0,0,0.2);
             padding: 10px 12px;
@@ -510,15 +477,123 @@
             border: 1px solid rgba(255,255,255,0.05);
             font-size: 0.8rem;
             line-height: 1.55;
+            margin-bottom: 10px;
         }
         .review-item-title {
             font-weight: 700;
             color: #fff;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
             display: flex;
             justify-content: space-between;
         }
-
+        .imp-toolbar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .imp-btn {
+            background: var(--panel-input);
+            color: #cbd5e1;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-size: 0.74rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+        }
+        .imp-btn:hover { border-color: #38bdf8; color: #fff; }
+        .imp-btn-free { border-color: rgba(192,132,252,0.55); }
+        .imp-btn-boxA { border-color: rgba(245,158,11,0.55); }
+        .imp-btn-boxB { border-color: rgba(74,222,128,0.55); }
+        .imp-swatch {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .imp-legend {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 0.74rem;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+        }
+        .imp-legend label {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin: 0;
+            cursor: pointer;
+            color: var(--text-sub);
+        }
+        .imp-legend input[type="checkbox"] {
+            width: 13px;
+            height: 13px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .imp-dot {
+            display: inline-block;
+            width: 14px;
+            height: 2px;
+            vertical-align: middle;
+        }
+        /* 画布外置峰标栏：彻底避免图内文字重叠与遮挡 */
+        .imp-peak-strip {
+            display: none;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 4px;
+        }
+        .imp-peak-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-family: Consolas, Monaco, monospace;
+            color: #e2e8f0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            padding: 3px 9px;
+        }
+        canvas#impedance_canvas {
+            width: 100%;
+            height: 280px;
+            display: block;
+            background: rgba(15, 23, 42, 0.62);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 4px;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+        .imp-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .imp-stat {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 4px;
+            padding: 7px 10px;
+        }
+        .imp-stat-label { font-size: 0.67rem; color: var(--text-sub); }
+        .imp-stat-val { font-size: 0.9rem; font-weight: 700; font-family: monospace; color: #fff; margin-top: 2px; }
+        .imp-stat-sub { font-size: 0.66rem; color: #94a3b8; margin-top: 2px; line-height: 1.35; }
         .watermark {
             text-align: center;
             color: #64748b;
@@ -545,6 +620,11 @@
             font-size: 0.76rem;
             line-height: 1.55;
         }
+        .input-feedback.warn {
+            border-left-color: var(--warn);
+            background: rgba(217, 119, 6, 0.14);
+            color: #fcd34d;
+        }
         .player-summary-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -557,29 +637,9 @@
             padding: 10px 12px;
             min-width: 0;
         }
-        .player-summary-label {
-            color: var(--text-sub);
-            font-size: 0.68rem;
-            margin-bottom: 4px;
-        }
-        .player-summary-value {
-            color: #fff;
-            font-size: 0.88rem;
-            font-weight: 700;
-            line-height: 1.45;
-        }
-        .player-summary-note {
-            color: var(--text-sub);
-            font-size: 0.7rem;
-            margin-top: 4px;
-            line-height: 1.45;
-        }
-        .model-note {
-            margin-top: 10px;
-            color: var(--text-sub);
-            font-size: 0.72rem;
-            line-height: 1.55;
-        }
+        .player-summary-label { color: var(--text-sub); font-size: 0.68rem; margin-bottom: 4px; }
+        .player-summary-value { color: #fff; font-size: 0.88rem; font-weight: 700; line-height: 1.45; }
+        .player-summary-note { color: var(--text-sub); font-size: 0.7rem; margin-top: 4px; line-height: 1.45; }
         .stale-results { opacity: 0.58; }
         @media (max-width: 600px) {
             body { padding: 12px 6px; }
@@ -588,10 +648,10 @@
             .input-group[style*="span 3"], .vol-hero-card { grid-column: span 1 !important; }
             .vol-hero-card { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
             .vol-inputs-layout { grid-template-columns: 1fr 1fr; }
-            .bounds-card-grid, .diag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bounds-card-grid, .imp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .btn-group { grid-template-columns: 1fr; }
             .ribbon-card, .eval-section { padding: 14px; }
-            .ribbon-header { align-items: flex-start; gap: 8px; }
+            .ribbon-header { align-items: flex-start; gap: 8px; flex-wrap: wrap; }
             .ribbon-title { flex-wrap: wrap; }
             .popover-math { width: calc(100vw - 48px); max-width: 600px; padding: 12px; }
         }
@@ -600,7 +660,7 @@
 <body>
 
 <div class="wrapper" id="capture_target">
-    <h2>车载中音单元逆向分析系统 V80</h2>
+    <h2>车载中音单元逆向分析系统 V84</h2>
 
     <div class="header-sub-wrap">
         <span class="sub-trigger">鼠标悬浮可查看算法逻辑</span>
@@ -612,14 +672,14 @@
             使用当前实际 Vnet 对应的 Fc/Qtc，计算 Htotal=Hbox×HDSP。通带早期滚降检查箱体自身附加衰减，不再把滤波器的正常滚降误判为箱体不兼容；探索下限与留余量默认起点分开。
             <div class="popover-section-title">③ 当前功率下的位移与空气非线性</div>
             只有 Re、Sd、Xmax、Pe、Qes、Qms 完整时才启用。Pe 是模型中的等效正弦输入功率，Vin=√(2·Pe·Re)，滤波衰减只计算一次；Rg 留空按 0Ω。Xmax 是单向线性位移指标，不是 Xmech，也不代表热、引线或全面机械安全。
-            <div class="popover-section-title">④ 调音策略与优化机会</div>
-            容积窗口与调音目标分开。推荐折中容积在统一绿区内选择，极致策略偏中位略大，紧凑策略偏中位略小；候选点按当前滤波器、功率和调音目标复核。调音目标不改变 Fc、Qtc 或容积窗口。当前策略报告频差、响应、位移与输入余量。
+            <div class="popover-section-title">④ 调音策略与实测阻抗闭环</div>
+            容积窗口与调音目标分开。推荐折中容积在统一绿区内选择，极致策略偏中位略大，紧凑策略偏中位略小。实测阻抗曲线解析（寻峰、Rmin、Q 值拟合、次级峰/漏气与 AP 鞍部识别）完全独立于预设单元参数，理论曲线在导入实测后仅作底层弱化参照。
             <div class="popover-section-title">📐 核心方程</div>
             <code>Veff=Vnet·kv</code>；<code>α=Vas/Veff</code>；<code>Fc=Fs·√(1+α)</code>；无额外损耗时 <code>Qtc≈Qts·√(1+α)</code>。现有 Qb 损耗模型保留为经验修正。<br>
             <code>|X(f)|=[Vin·BL/(Ret·Mms·√((ωc²−ω²)²+(ω·ωc/Qtc)²))]·|Hfilter|</code><br>
-            空气弹簧二次谐波只表示单一非线性来源的趋势，不是单元总 THD 或实车失真。
+            阻抗曲线：自适应降噪（保留峰顶）+ <b>相位过 0° 对数插值</b> + <b>(log f, log Z) 抛物线插值</b> + <b>PCHIP 单调样条平滑</b>；支持 VOS4 dB 及 .zma 裸/装箱曲线独立提取。
             <div class="popover-section-title">⚠️ 可信度限制</div>
-            kv、Qb、容积窗口、分频筛选阈值和位移余量均含未标定工程经验。模型未完整纳入 Le、热压缩、悬挂与磁路非线性、箱体泄漏、腔体模态和实车边界。最终分频、真实失真、结构模态、AP 声阻与实际安全性均需实测。
+            kv、Qb、容积窗口、分频筛选阈值和位移余量均含未标定工程经验。最终分频、真实失真、结构模态、AP 声阻与实际安全性均需实测。
         </div>
     </div>
 
@@ -636,17 +696,18 @@
                 <option value="4.0">4.0 英寸规格</option>
             </select>
         </div>
-        <div class="input-group"><label>自由共振频率 Fs (Hz)</label><input type="number" id="fs" value="115" oninput="updateCrossRangeTip()"></div>
-        <div class="input-group"><label>等效容积 Vas (L)</label><input type="number" id="vas" value="1.10" step="0.05"></div>
+        <div class="input-group"><label>自由共振频率 Fs (Hz)</label><input type="number" id="fs" value="115" step="1"></div>
+        <div class="input-group"><label>等效容积 Vas (L)</label><input type="number" id="vas" value="1.10" step="0.01"></div>
         <div class="input-group"><label>总品质因数 Qts</label><input type="number" id="qts" value="0.42" step="0.01"></div>
-        <div class="input-group"><label>音圈直流电阻 Re (Ω，大信号必需)</label><input type="number" id="re" value="3.6" step="0.1"></div>
+        <div class="input-group"><label>音圈直流电阻 Re (Ω，大信号必需)</label><input type="number" id="re" value="3.6" step="0.05"></div>
         <div class="input-group"><label>等效正弦输入功率 Pe (W)</label><input type="number" id="pe" value="30" step="5">
-            <div class="tip-hint" style="color:var(--text-sub);">模型以 Vin=√(2·Pe·Re) 驱动，再叠加一次 DSP 衰减；不是“分频后实际承担功率”。</div></div>
+            <div class="tip-hint" style="color:var(--text-sub);">模型以按 Re 标称的驱动电压 Vin=√(2·Pe·Re) 计算（Rg&gt;0 时不是音圈实际热功率），再叠加一次 DSP 衰减。</div>
+        </div>
     </div>
 
     <div class="toggle-box" id="advanced_toggle">
         <input type="checkbox" id="chk_advanced">
-        <label for="chk_advanced" class="toggle-label">展开底层物理参数 (Xmax / Sd / Qes / Qms / Rg)</label>
+        <label for="chk_advanced" class="toggle-label">展开底层物理参数 (Xmax / Sd / Qes / Qms / Rg / Le)</label>
     </div>
     <div id="advanced_panel" class="input-grid" style="display:none; margin-top:10px; background:rgba(0,0,0,0.18); padding:10px; border-radius:4px;">
         <div class="input-group"><label>单向线性冲程 Xmax (mm)</label><input type="number" id="xmax" value="1.8" step="0.1"></div>
@@ -654,7 +715,11 @@
         <div class="input-group"><label>电品质因数 Qes (大信号必需)</label><input type="number" id="qes" value="0.47" step="0.01"></div>
         <div class="input-group"><label>机械品质因数 Qms (大信号必需)</label><input type="number" id="qms" value="4.2" step="0.1" placeholder="不使用隐藏默认值"></div>
         <div class="input-group"><label>回路寄生内阻 Rg (Ω)</label><input type="number" id="rg" value="" step="0.05" placeholder="留空按 0 Ω">
-            <div class="tip-hint" style="color:var(--text-sub);">留空明确按 0 Ω；Qes/Qms 不完整时不做回路修正或大信号估算。</div></div>
+            <div class="tip-hint" style="color:var(--text-sub);">留空明确按 0 Ω；Qes/Qms 不完整时不做回路修正或大信号估算。</div>
+        </div>
+        <div class="input-group"><label>音圈电感 Le (mH，1kHz 参考)</label><input type="number" id="le" value="0.25" step="0.01" placeholder="留空按 0 mH">
+            <div class="tip-hint" style="color:var(--text-sub);">用于高频阻抗爬升估算；建议同时配合半电感近似。</div>
+        </div>
     </div>
 
     <!-- 2. 工况条件 -->
@@ -695,7 +760,7 @@
         <div class="input-group">
             <label>DSP 高通标称频率 (Hz，<span id="cross_nominal_hint">LR 标称点 −6.02 dB</span>)</label>
             <input type="number" id="f_cross" value="280" step="10" oninput="updateCrossRangeTip()">
-            <div class="tip-hint" id="cross_range_tip">当前实际容积的模型试调起点将在运行后显示。</div>
+            <div class="tip-hint" id="cross_range_tip" style="color:var(--text-sub);">当前实际容积的模型试调起点将在运行后显示。</div>
         </div>
         <div class="input-group">
             <label>高通滤波器族</label>
@@ -726,8 +791,8 @@
 
     <div class="input-feedback" id="input_feedback" role="alert" aria-live="polite"></div>
     <div class="btn-group">
-        <button class="btn-run" onclick="executeEvaluation()">运行系统工程评估</button>
-        <button class="btn-export" id="btn_export" onclick="exportAnalysisImage()">导出分析报告长图</button>
+        <button class="btn-run" type="button" onclick="executeEvaluation()">运行系统工程评估</button>
+        <button class="btn-export" type="button" id="btn_export" onclick="exportAnalysisImage()">导出分析报告长图</button>
     </div>
 
     <div class="eval-section result-section" id="player_summary" style="display:none; border-left-color:#38bdf8;">
@@ -771,6 +836,34 @@
         <div id="crossover_advice_content"></div>
     </div>
 
+    <!-- V84.1 阻抗曲线闭环区 -->
+    <div class="eval-section result-section" id="impedance_card" style="display:none; border-left-color:#38bdf8;">
+        <div class="eval-header"><span>阻抗曲线对比（理论参考 vs 实测闭环）</span><span class="eval-tag">零遮挡峰标 · 悬停读数 · VOS4 / .zma</span></div>
+        <div id="impedance_content">
+            <div class="imp-toolbar">
+                <label class="imp-btn imp-btn-free" for="zma_free"><i class="imp-swatch" style="background:#c084fc;"></i>导入裸喇叭（未装箱）</label>
+                <input type="file" id="zma_free" accept=".zma,.txt,.csv" style="display:none;">
+                <label class="imp-btn imp-btn-boxA" for="zma_boxA"><i class="imp-swatch" style="background:#f59e0b;"></i>导入装箱 A（密闭/左）</label>
+                <input type="file" id="zma_boxA" accept=".zma,.txt,.csv" style="display:none;">
+                <label class="imp-btn imp-btn-boxB" for="zma_boxB"><i class="imp-swatch" style="background:#4ade80;"></i>导入对比 B（加棉/AP/右）</label>
+                <input type="file" id="zma_boxB" accept=".zma,.txt,.csv" style="display:none;">
+                <button type="button" class="imp-btn" id="btn_clear_zma" style="display:none;">清除全部实测</button>
+            </div>
+            <div class="imp-legend">
+                <label><input type="checkbox" id="chk_show_sim_free" checked><i class="imp-dot" style="border-top:2px dashed #94a3b8; height:0;"></i>理论·自由空气</label>
+                <label><input type="checkbox" id="chk_show_sim_box" checked><i class="imp-dot" style="background:#38bdf8;"></i>理论·当前箱体</label>
+                <label><input type="checkbox" id="chk_semi_ind" checked>半电感/涡流近似 (f^0.55)</label>
+                <span id="legend_free" style="display:none;"><i class="imp-dot" style="background:#c084fc;"></i> 实测·裸喇叭</span>
+                <span id="legend_boxA" style="display:none;"><i class="imp-dot" style="background:#f59e0b;"></i> 实测·装箱A</span>
+                <span id="legend_boxB" style="display:none;"><i class="imp-dot" style="background:#4ade80;"></i> 实测·对比B</span>
+            </div>
+            <div class="imp-peak-strip" id="imp_peak_strip"></div>
+            <canvas id="impedance_canvas" height="280"></canvas>
+            <div class="imp-stats" id="impedance_stats"></div>
+            <div class="analysis-block" id="impedance_diag" style="margin-top:10px; border-left-color:#38bdf8;"></div>
+        </div>
+    </div>
+
     <div class="eval-section result-section" id="ap_advice" style="display:none; border-left-color:#f59e0b;">
         <div class="eval-header"><span>非周期性阻尼箱（AP）实验方案</span><span class="eval-tag">需阻抗与频响验证</span></div>
         <div id="ap_advice_content"></div>
@@ -787,7 +880,6 @@
 const PhysicsEngine = {
     CONST: { RHO: 1.205, C: 344.0, GAMMA: 1.4 },
 
-    // 集中配置的工程经验筛选阈值；不是厂家规格、可听界限或机械安全常数。
     CROSSOVER_CONFIG: {
         stepHz: 5,
         response: {
@@ -821,6 +913,8 @@ const PhysicsEngine = {
 
     normalize(raw) {
         const Rg = Number.isFinite(raw.Rg) && raw.Rg >= 0 ? raw.Rg : 0;
+        const Le = Number.isFinite(raw.Le) && raw.Le >= 0 ? raw.Le : 0;
+        const hasLe = Number.isFinite(raw.Le) && raw.Le > 0;
         const hasRe = this.isPositive(raw.Re);
         const hasQes = this.isPositive(raw.Qes);
         const hasQms = this.isPositive(raw.Qms);
@@ -844,7 +938,7 @@ const PhysicsEngine = {
         const missingLargeSignal = this.getLargeSignalMissing(raw, raw.Pe);
 
         return {
-            ...raw, Rg, Ret, Qms, Qes: QesCorr, QesRaw, Qts: QtsCorr,
+            ...raw, Rg, Le, hasLe, Ret, Qms, Qes: QesCorr, QesRaw, Qts: QtsCorr,
             Sd_m2, Vas_m3, Cms, Mms, BL, hasLoopData, expectedQts, qConsistent,
             missingLargeSignal, largeSignalReady: missingLargeSignal.length === 0 && hasLoopData && hasSd
         };
@@ -859,7 +953,6 @@ const PhysicsEngine = {
         }
     },
 
-    // 第一层：只描述单元与箱体，不读取 DSP、斜率或功率。
     getBoxState(d, v_net, fillMode) {
         const fill = this.getFillParam(fillMode);
         const V_eff = Math.max(0.01, v_net * fill.kv);
@@ -870,7 +963,6 @@ const PhysicsEngine = {
         return { Fc, Qtc: 1 / Math.max(0.01, Qtc_inv), alpha, V_eff, kv: fill.kv, Qb: fill.Qb };
     },
 
-    // LR 标称点为 -6.02 dB，BW 标称点为 -3.01 dB；旧调用默认仍为 LR。
     filterLabel(family, slope) { return `${family === 'BW' ? 'BW' : 'LR'}${slope}`; },
     filterNominalDb(family) { return family === 'BW' ? -3.01029995664 : -6.02059991328; },
 
@@ -885,7 +977,6 @@ const PhysicsEngine = {
         return family === 'BW' ? rn / Math.sqrt(1 + rn * rn) : rn / (1 + rn);
     },
 
-    // 第三层：缺少任一必要参数时明确返回未启用，不使用隐藏默认值。
     getPeakDisplacement(d, Fc, Qtc, f_cross, slope, Pe, family = 'LR') {
         if (!d.largeSignalReady || !this.isPositive(Pe)) {
             return { available: false, maxDisp: null, worstFreq: null, missing: d.missingLargeSignal || [] };
@@ -916,6 +1007,297 @@ const PhysicsEngine = {
         return ((this.CONST.GAMMA + 1) / 4) * ((sdm * xm) / vm) * 100;
     },
 
+    getImpedanceCurve(d, box, useSemiInd = true) {
+        if (!d.hasLoopData || !this.isPositive(d.Fs) || !this.isPositive(box.Fc)) {
+            return { available: false };
+        }
+        const Re = d.Re;
+        const Le_H = (Number.isFinite(d.Le) && d.Le > 0 ? d.Le : 0) / 1000;
+        const root = Math.sqrt(box.alpha + 1);
+        const Qec = d.QesRaw * root;
+        const Qmc = 1 / Math.max(1e-6, (1 / (d.Qms * root)) + (1 / box.Qb));
+
+        const semiExp = 0.55;
+        const semiAngle = (semiExp * Math.PI) / 2;
+        const fRefLe = 1000;
+        const magRef = 2 * Math.PI * fRefLe * Le_H;
+
+        const evalMag = (f, f0, qm, qe) => {
+            const Res = Re * (qm / qe);
+            const x = qm * (f / f0 - f0 / f);
+            const den = 1 + x * x;
+            let zRe = Re + Res / den;
+            let zIm = -Res * x / den;
+            if (Le_H > 0) {
+                if (useSemiInd) {
+                    const m = magRef * Math.pow(f / fRefLe, semiExp);
+                    zRe += m * Math.cos(semiAngle);
+                    zIm += m * Math.sin(semiAngle);
+                } else {
+                    zIm += 2 * Math.PI * f * Le_H;
+                }
+            }
+            return Math.hypot(zRe, zIm);
+        };
+
+        const steps = 420;
+        const fMin = 20, fMax = 20000;
+        const logMin = Math.log(fMin), logMax = Math.log(fMax);
+        const freqs = [], freeZ = [], boxZ = [];
+        let freePeak = { f: d.Fs, z: 0 }, boxPeak = { f: box.Fc, z: 0 };
+
+        for (let i = 0; i <= steps; i++) {
+            const f = Math.exp(logMin + (logMax - logMin) * (i / steps));
+            const zf = evalMag(f, d.Fs, d.Qms, d.QesRaw);
+            const zb = evalMag(f, box.Fc, Qmc, Qec);
+            freqs.push(f);
+            freeZ.push(zf);
+            boxZ.push(zb);
+            if (f <= Math.max(1200, d.Fs * 5) && zf > freePeak.z) freePeak = { f, z: zf };
+            if (f <= Math.max(1500, box.Fc * 5) && zb > boxPeak.z) boxPeak = { f, z: zb };
+        }
+        return {
+            available: true, freqs, freeZ, boxZ,
+            freePeak, boxPeak, Qec, Qmc, Le_mH: Le_H * 1000
+        };
+    },
+
+    median(arr) {
+        if (!arr || !arr.length) return 0;
+        const s = [...arr].sort((a, b) => a - b);
+        const m = Math.floor(s.length / 2);
+        return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+    },
+
+    smoothSeries(points) {
+        if (!points || points.length < 360) {
+            return points.map(p => ({ f: p.f, z: p.z, phase: p.phase }));
+        }
+        const n = points.length;
+        const out = new Array(n);
+        for (let i = 0; i < n; i++) {
+            const zs = [];
+            for (let j = Math.max(0, i - 1); j <= Math.min(n - 1, i + 1); j++) zs.push(points[j].z);
+            out[i] = { f: points[i].f, z: this.median(zs), phase: points[i].phase };
+        }
+        return out;
+    },
+
+    fitParabola(x0, y0, x1, y1, x2, y2) {
+        const denom = (x0 - x1) * (x0 - x2) * (x1 - x2);
+        if (Math.abs(denom) < 1e-18) return { x: x1, y: y1 };
+        const A = (x2 * (y1 - y0) + x1 * (y0 - y2) + x0 * (y2 - y1)) / denom;
+        const B = (x2 * x2 * (y0 - y1) + x1 * x1 * (y2 - y0) + x0 * x0 * (y1 - y2)) / denom;
+        const C = (x1 * x2 * (x1 - x2) * y0 + x2 * x0 * (x2 - x0) * y1 + x0 * x1 * (x0 - x1) * y2) / denom;
+        if (A >= -1e-12) return { x: x1, y: y1 };
+        const xv = -B / (2 * A);
+        if (xv < Math.min(x0, x2) || xv > Math.max(x0, x2)) return { x: x1, y: y1 };
+        return { x: xv, y: A * xv * xv + B * xv + C };
+    },
+
+    findRobustRmin(points, loHz = 350, hiHz = 2200) {
+        const band = points.filter(p => p.f >= loHz && p.f <= hiHz).map(p => p.z).sort((a, b) => a - b);
+        if (!band.length) {
+            const fb = points.filter(p => p.f >= 200 && p.f <= 4000).map(p => p.z).sort((a, b) => a - b);
+            if (!fb.length) return null;
+            return this.median(fb.slice(0, Math.max(1, Math.floor(fb.length * 0.2))));
+        }
+        const i0 = Math.floor(band.length * 0.06);
+        const i1 = Math.max(i0 + 1, Math.floor(band.length * 0.26));
+        return this.median(band.slice(i0, i1));
+    },
+
+    findResonance(points, maxFreq = 1500) {
+        if (!points || points.length < 5) return null;
+        const sm = this.smoothSeries(points);
+        const band = sm.filter(p => p.f >= 25 && p.f <= maxFreq);
+        if (band.length < 5) return null;
+
+        let idxMax = 0;
+        for (let i = 1; i < band.length; i++) {
+            if (band[i].z > band[idxMax].z) idxMax = i;
+        }
+        let fAmp = band[idxMax].f, zPeak = band[idxMax].z;
+        if (idxMax > 0 && idxMax < band.length - 1) {
+            const p0 = band[idxMax - 1], p1 = band[idxMax], p2 = band[idxMax + 1];
+            const fit = this.fitParabola(
+                Math.log(p0.f), Math.log(Math.max(1e-6, p0.z)),
+                Math.log(p1.f), Math.log(Math.max(1e-6, p1.z)),
+                Math.log(p2.f), Math.log(Math.max(1e-6, p2.z))
+            );
+            fAmp = Math.exp(fit.x);
+            zPeak = Math.max(p1.z, Math.exp(fit.y));
+        }
+
+        let fPhaseZero = null;
+        let bestDist = Infinity;
+        for (let i = Math.max(0, idxMax - 10); i < Math.min(band.length - 1, idxMax + 10); i++) {
+            const a = band[i].phase, b = band[i + 1].phase;
+            if (a !== null && b !== null && a >= 0 && b <= 0 && (a - b) > 0.05) {
+                const t = a / (a - b);
+                const fz = Math.exp(Math.log(band[i].f) + t * (Math.log(band[i + 1].f) - Math.log(band[i].f)));
+                const dist = Math.abs(Math.log(fz / fAmp));
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    fPhaseZero = fz;
+                }
+            }
+        }
+
+        const rMinLo = Math.max(320, fAmp * 1.65);
+        const rMinHi = Math.min(3600, Math.max(1600, fAmp * 5.0));
+        const rMin = this.findRobustRmin(sm, rMinLo, rMinHi);
+        const lowBand = sm.filter(p => p.f >= 20 && p.f <= 42);
+        const hasLfCoupling = (rMin !== null && lowBand.length > 0 &&
+            this.median(lowBand.map(p => p.z)) < rMin * 0.88);
+
+        return {
+            f: fPhaseZero !== null ? fPhaseZero : fAmp,
+            fAmp, fPhaseZero, z: zPeak, rMin, hasLfCoupling,
+            method: fPhaseZero !== null ? '相位过0°' : '抛物线插值',
+            smoothed: sm
+        };
+    },
+
+    extractQFromResonance(res, isVos4Db = false) {
+        if (!res || !Number.isFinite(res.rMin) || res.z <= res.rMin * 1.25) return null;
+        const rUse = res.rMin;
+        const r0 = Math.sqrt(rUse * res.z);
+        const sm = res.smoothed.filter(p => p.f >= 25 && p.f <= 1600);
+
+        let f1 = null, f2 = null;
+        for (let i = sm.length - 1; i > 0; i--) {
+            if (sm[i].f >= res.fAmp) continue;
+            if (sm[i].z >= r0 && sm[i - 1].z < r0) {
+                const t = (r0 - sm[i - 1].z) / Math.max(1e-9, sm[i].z - sm[i - 1].z);
+                f1 = Math.exp(Math.log(sm[i - 1].f) + t * (Math.log(sm[i].f) - Math.log(sm[i - 1].f)));
+                break;
+            }
+        }
+        for (let i = 0; i < sm.length - 1; i++) {
+            if (sm[i].f <= res.fAmp) continue;
+            if (sm[i].z >= r0 && sm[i + 1].z < r0) {
+                const t = (sm[i].z - r0) / Math.max(1e-9, sm[i].z - sm[i + 1].z);
+                f2 = Math.exp(Math.log(sm[i].f) + t * (Math.log(sm[i + 1].f) - Math.log(sm[i].f)));
+                break;
+            }
+        }
+        if (!f1 || !f2 || f2 <= f1) return null;
+        const ratio = res.z / rUse;
+        const qm = (res.f / (f2 - f1)) * Math.sqrt(ratio);
+        const qe = qm / Math.max(0.05, ratio - 1);
+        const qt = (qm * qe) / (qm + qe);
+        if (!Number.isFinite(qm) || !Number.isFinite(qe) || qm < 0.25 || qe < 0.05) return null;
+        return { fs: res.f, fAmp: res.fAmp, reEst: res.rMin, zMax: res.z, f1, f2, qms: qm, qes: qe, qts: qt, isVos4Db };
+    },
+
+    analyzeMeasuredCurve(points, isVos4Db = false) {
+        const res = this.findResonance(points, 1500);
+        if (!res) return null;
+        const qFit = this.extractQFromResonance(res, isVos4Db);
+        const sm = res.smoothed;
+        const rMin = res.rMin || this.findRobustRmin(sm, 350, 2000) || sm[0].z;
+        const prom = Math.max(0.1, res.z - rMin);
+
+        const lowBand = sm.filter(p => p.f >= 25 && p.f <= 1500);
+        const secondaryPeaks = [];
+        for (let i = 2; i < lowBand.length - 2; i++) {
+            const p = lowBand[i];
+            if (p.z >= lowBand[i - 1].z && p.z >= lowBand[i + 1].z &&
+                p.z > lowBand[i - 2].z && p.z > lowBand[i + 2].z) {
+                if (Math.abs(Math.log(p.f / res.fAmp)) < 0.16) continue;
+                const lo = Math.min(p.f, res.fAmp), hi = Math.max(p.f, res.fAmp);
+                let valley = Infinity;
+                for (const q of lowBand) {
+                    if (q.f >= lo && q.f <= hi && q.z < valley) valley = q.z;
+                }
+                const secRise = p.z - valley;
+                if (secRise >= prom * 0.08 && (p.z - rMin) >= prom * 0.10) {
+                    secondaryPeaks.push({ f: p.f, z: p.z, valley, riseRatio: secRise / prom });
+                }
+            }
+        }
+        secondaryPeaks.sort((a, b) => b.riseRatio - a.riseRatio);
+
+        const midLo = Math.max(250, res.fAmp * 1.6);
+        const midBand = sm.filter(p => p.f >= midLo && p.f <= 4000);
+        const glitches = [];
+        for (let i = 3; i < midBand.length - 3; i++) {
+            const localBg = this.median([
+                midBand[i - 3].z, midBand[i - 2].z, midBand[i + 2].z, midBand[i + 3].z
+            ]);
+            if (midBand[i].z > localBg * 1.12 &&
+                midBand[i].z >= midBand[i - 1].z && midBand[i].z >= midBand[i + 1].z) {
+                glitches.push({ f: midBand[i].f, ratio: midBand[i].z / localBg });
+            }
+        }
+
+        const evalAt = (hz) => {
+            let best = null, bestD = Infinity;
+            for (const p of sm) {
+                const d = Math.abs(p.f - hz);
+                if (d < bestD) { bestD = d; best = p; }
+            }
+            return best && bestD <= hz * 0.2 ? best.z : null;
+        };
+        const z10k = evalAt(10000);
+
+        return {
+            res, qFit, rMin,
+            peakRatio: res.z / Math.max(1e-6, rMin),
+            secondaryPeaks: secondaryPeaks.slice(0, 2),
+            glitches: glitches.slice(0, 2),
+            hfRatio10k: z10k ? z10k / Math.max(1e-6, rMin) : null,
+            isVos4Db
+        };
+    },
+
+    parseZmaText(text, alignOhm = NaN) {
+        const lines = String(text || '').split(/\r?\n/);
+        const isVos4 = /^\s*Vos4\s+Curve/i.test(lines[0] || '');
+        const rows = [];
+        for (const raw of lines) {
+            const line = raw.trim();
+            if (!line || /^[#*;!\/]/.test(line) || /^Vos4/i.test(line)) continue;
+            const parts = line.split(/[\s,;]+/).map(Number);
+            if (parts.length >= 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1]) &&
+                parts[0] >= 20 && parts[0] <= 20000) {
+                rows.push({
+                    f: parts[0],
+                    v: parts[1],
+                    phase: parts.length >= 3 && Number.isFinite(parts[2]) ? parts[2] : null
+                });
+            }
+        }
+        if (rows.length < 5) return { error: '未解析到足够的有效数据行（支持 VOS4 .txt 及 REW/Limp .zma）。', points: [] };
+
+        const hasNeg = rows.some(r => r.v < 0);
+        if (isVos4 || hasNeg) {
+            const midPhases = rows.filter(r => r.f >= 50 && r.f <= 8000 && r.phase !== null).map(r => Math.abs(r.phase));
+            if (midPhases.length >= 5) {
+                midPhases.sort((a, b) => a - b);
+                const p95 = midPhases[Math.floor(midPhases.length * 0.95)];
+                if (p95 > 95) {
+                    return {
+                        error: `检测到 50~8kHz 相位高达 ±${Math.round(p95)}°（超出阻抗物理极限 ±90°），导入的可能是【频响曲线】而非【阻抗曲线】，已自动拦截。`,
+                        points: []
+                    };
+                }
+            }
+            const lin = rows.map(r => ({ f: r.f, z: Math.pow(10, r.v / 20), phase: r.phase })).sort((a, b) => a.f - b.f);
+            const resTmp = this.findResonance(lin, 1500);
+            const rMinLin = (resTmp && resTmp.rMin) ? resTmp.rMin : this.findRobustRmin(this.smoothSeries(lin), 350, 2200);
+            const scale = (Number.isFinite(alignOhm) && alignOhm > 0 && rMinLin > 0) ? (alignOhm / rMinLin) : 100;
+            const points = lin.map(p => ({ f: p.f, z: p.z * scale, phase: p.phase }));
+            return { points, isVos4Db: true, error: '' };
+        }
+
+        const points = rows.filter(r => r.v > 0 && r.v < 200)
+            .map(r => ({ f: r.f, z: r.v, phase: r.phase })).sort((a, b) => a.f - b.f);
+        if (points.length < 5) return { error: '未解析到有效的正数阻抗值（Ω）。', points: [] };
+        return { points, isVos4Db: false, error: '' };
+    },
+
     getBoxPeakDb(Qtc) {
         if (Qtc <= Math.SQRT1_2) return 0.0;
         const val = Math.pow(Qtc, 2) / Math.sqrt(Math.pow(Qtc, 2) - 0.25);
@@ -933,7 +1315,6 @@ const PhysicsEngine = {
         return this.boxMagDb(f, Fc, Qtc) + 20 * Math.log10(Math.max(this.getFilterAtten(f, f_cross, slope, family), 1e-12));
     },
 
-    // 箱体、DSP 和合成响应分别保留；早期滚降判据只看箱体附加衰减。
     analyzeResponse(box, f_cross, slope, family = 'LR') {
         const lo = Math.max(20, 0.2 * Math.min(box.Fc, f_cross));
         const hi = Math.max(1000, 3 * Math.max(box.Fc, f_cross));
@@ -959,11 +1340,6 @@ const PhysicsEngine = {
         };
     },
 
-    systemResidualDb(Fc, Qtc, f_cross, slope, family = 'LR') {
-        const r = this.analyzeResponse({ Fc, Qtc }, f_cross, slope, family);
-        return { maxDb: r.maxDb, maxFreq: r.maxFreq };
-    },
-
     responseFailures(response, tuningMode) {
         const cfg = this.CROSSOVER_CONFIG.response[tuningMode] || this.CROSSOVER_CONFIG.response.balanced;
         const failures = [];
@@ -972,10 +1348,6 @@ const PhysicsEngine = {
         if (response.crossDb > cfg.crossMaxDb) failures.push(`标称点合成电平 ${response.crossDb.toFixed(1)} dB`);
         if (response.earlyBoxDb < cfg.earlyBoxMinDb) failures.push(`1.5×标称点箱体附加衰减 ${response.earlyBoxDb.toFixed(1)} dB`);
         return failures;
-    },
-
-    responsePasses(response, tuningMode) {
-        return this.responseFailures(response, tuningMode).length === 0;
     },
 
     evaluateCandidate(d, box, candidateHz, slope, Pe, tuningMode, family = 'LR') {
@@ -999,7 +1371,6 @@ const PhysicsEngine = {
         };
     },
 
-    // 探索下限与默认留余量起点分别扫描；缺大信号参数时不生成位移余量。
     analyzeCrossover(d, v_net, fillMode, f_cross, slope, Pe, tuningMode, family = 'LR') {
         const box = this.getBoxState(d, v_net, fillMode);
         const current = this.evaluateCandidate(d, box, f_cross, slope, Pe, tuningMode, family);
@@ -1035,15 +1406,9 @@ const PhysicsEngine = {
                 else if (responseStart === null) limiting = '频响无通过点';
                 else limiting = displacementStart > responseStart ? '位移' : (responseStart > displacementStart ? '频响' : '频响与位移接近');
             }
-            let defaultNote;
-            if (defaultStart !== null) defaultNote = `默认点 ${defaultStart} Hz 已重新通过频响、已启用位移及额外余量检查。`;
-            else if (responseStart === null) defaultNote = `频响探索在 ${minHz}～${maxHz} Hz 无通过点；${responseFailure}。位移结果请单独查看。`;
-            else if (combinedStart === null && d.largeSignalReady) defaultNote = `频响探索下限为 ${responseStart} Hz，但位移条件在扫描内无综合通过点。`;
-            else if (combinedStart === null) defaultNote = `频响探索下限为 ${responseStart} Hz，未找到综合探索点。`;
-            else defaultNote = `综合探索下限为 ${combinedStart} Hz，但未找到同时满足额外通带与位移余量的默认点；可降低功率或调整箱体后重算。`;
             return {
                 ...type, responseStart, displacementStart, combinedStart, combinedCheck,
-                defaultStart, defaultCheck, defaultNote, responseFailure, limiting, minHz, maxHz
+                defaultStart, defaultCheck, responseFailure, limiting, minHz, maxHz
             };
         });
         return {
@@ -1071,10 +1436,7 @@ const PhysicsEngine = {
         return { title: '较高 Qtc 谐振状态', desc: `箱体固有谐振峰约 +${peakDb.toFixed(1)} dB；这不等于必然损坏或固定音色，需检查频响、位移和实测。` };
     },
 
-    // 统一的小信号容积窗口：不读取 DSP、斜率、功率或空间推荐策略。
-    // V_hard_min/V_opt_min 等属性名为兼容原渲染而保留；它们表示小信号与工程经验参考，
-    // 不是机械安全边界。noSolution 也只表示固定保守参考在施工上限内不可达。
-    solveSystemBounds(rawD, f_cross, slope, fillMode, Pe, driver_size, targetMode) {
+    solveSystemBounds(rawD, fillMode, driver_size) {
         const d = this.normalize(rawD);
         const ceiling = driver_size <= 2.5 ? 1.6 : (driver_size <= 3.0 ? 2.8 : (driver_size <= 3.5 ? 4.2 : 6.0));
         const FLOOR = 0.05;
@@ -1132,8 +1494,6 @@ const PhysicsEngine = {
 
         return {
             noSolution, optUnreachable, noReasons, flags, ceiling,
-            V_full_opt_min: V_opt_min === null ? null : parseFloat(V_opt_min.toFixed(2)),
-            V_full_opt_max: V_opt_max === null ? null : parseFloat(V_opt_max.toFixed(2)),
             V_hard_min: V_hard_min === null ? null : parseFloat(V_hard_min.toFixed(2)),
             V_opt_min: V_opt_min === null ? null : parseFloat(V_opt_min.toFixed(2)),
             V_opt_max: V_opt_max === null ? null : parseFloat(V_opt_max.toFixed(2)),
@@ -1141,7 +1501,6 @@ const PhysicsEngine = {
         };
     },
 
-    // 推荐折中点位于统一绿区；通过默认余量筛选的样本优先，无通过样本时明确降级为容积折中。
     solveOptimumVolume(d, bounds, fillMode, f_cross, targetMode,
                        slope = 24, Pe = d.Pe, tuningMode = 'balanced', family = 'LR') {
         if (bounds.noSolution || bounds.optUnreachable || bounds.V_opt_min === null || bounds.V_opt_max === null) {
@@ -1212,22 +1571,6 @@ const PhysicsEngine = {
         return 'beyond-hard';
     },
 
-    // 色带只使用真实容积坐标，不为视觉效果移动任何边界。
-    getGaugeBands(bounds) {
-        if (bounds.noSolution) return [{ from: 0, to: null, color: '#7f1d1d', role: 'no-solution' }];
-        if (bounds.optUnreachable) return [
-            { from: 0, to: bounds.V_hard_min, color: '#b91c1c', role: 'below-conservative' },
-            { from: bounds.V_hard_min, to: null, color: '#d97706', role: 'opt-unreachable' }
-        ];
-        return [
-            { from: 0, to: bounds.V_hard_min, color: '#b91c1c', role: 'below-conservative' },
-            { from: bounds.V_hard_min, to: bounds.V_opt_min, color: '#d97706', role: 'transition' },
-            { from: bounds.V_opt_min, to: bounds.V_opt_max, color: '#16a34a', role: 'recommended' },
-            { from: bounds.V_opt_max, to: bounds.V_hard_max, color: '#d97706', role: 'diminishing' },
-            { from: bounds.V_hard_max, to: null, color: '#7f1d1d', role: 'beyond-hard' }
-        ];
-    },
-
     getGaugeStops(bounds, scaleMax) {
         const stop = (value, color, role) => ({
             offset: Math.max(0, Math.min(1, value / scaleMax)), color, role,
@@ -1273,12 +1616,46 @@ const PhysicsEngine = {
         const majorStep = steps.filter(step => step <= scaleMax / 4 * (1 + 1e-12)).pop() || steps[0];
         return { scaleMax, majorStep, minorStep: majorStep / 2, majorCount: scaleMax / majorStep };
     }
-
 };
 
-// ==================== 全局交互与渲染 ====================
+// ==================== 全局状态与交互 ====================
 let exampleActive = true;
 let __evalTimer = null;
+const measuredSlots = { free: null, boxA: null, boxB: null };
+let impRenderCache = null;
+
+const DRIVER_PRESETS = {
+    '2.5': { fs: 145, vas: 0.55, qts: 0.48, re: 3.6, xmax: 1.4, sd: 22, qes: 0.54, qms: 4.3, le: 0.20, v_cad: 0.55, v_driver: 0.05 },
+    '3.0': { fs: 115, vas: 1.10, qts: 0.42, re: 3.6, xmax: 1.8, sd: 32, qes: 0.47, qms: 4.2, le: 0.25, v_cad: 0.95, v_driver: 0.08 },
+    '3.5': { fs: 95,  vas: 1.80, qts: 0.45, re: 3.6, xmax: 2.2, sd: 44, qes: 0.50, qms: 4.5, le: 0.30, v_cad: 1.45, v_driver: 0.11 },
+    '4.0': { fs: 80,  vas: 2.90, qts: 0.46, re: 3.6, xmax: 2.6, sd: 56, qes: 0.52, qms: 4.4, le: 0.35, v_cad: 2.20, v_driver: 0.15 }
+};
+
+function syncDriverDefaults() {
+    const size = document.getElementById('driver_size').value;
+    if (exampleActive && DRIVER_PRESETS[size]) {
+        const p = DRIVER_PRESETS[size];
+        document.getElementById('fs').value = p.fs;
+        document.getElementById('vas').value = p.vas.toFixed(2);
+        document.getElementById('qts').value = p.qts.toFixed(2);
+        document.getElementById('re').value = p.re.toFixed(2);
+        document.getElementById('xmax').value = p.xmax.toFixed(1);
+        document.getElementById('sd').value = p.sd;
+        document.getElementById('qes').value = p.qes.toFixed(2);
+        document.getElementById('qms').value = p.qms.toFixed(1);
+        document.getElementById('le').value = p.le.toFixed(2);
+        document.getElementById('v_cad').value = p.v_cad.toFixed(2);
+        document.getElementById('v_driver').value = p.v_driver.toFixed(2);
+        document.getElementById('example_notice').innerText = `当前为 ${size} 英寸示例参数，仅用于演示，不代表你的单元。修改示例单元参数时会清除示例 Qes/Qms，请补入实测值。`;
+        document.getElementById('example_notice').style.color = '#f59e0b';
+    } else {
+        document.getElementById('example_notice').innerText = `活塞规格已切换为 ${size} 英寸（仅影响容积施工上限），已保留您的自定义单元参数。`;
+        document.getElementById('example_notice').style.color = 'var(--text-sub)';
+    }
+    onVolChange();
+    updateCrossRangeTip();
+    scheduleEval();
+}
 
 function scheduleEval() {
     if (__evalTimer) clearTimeout(__evalTimer);
@@ -1288,7 +1665,7 @@ function scheduleEval() {
             showInputFeedback(`计算未完成：${e.message}。请核对输入，以下结果未更新。`, true);
             console.error(e);
         }
-    }, 180);
+    }, 150);
 }
 
 function handleDriverEdit(event) {
@@ -1299,39 +1676,33 @@ function handleDriverEdit(event) {
         exampleActive = false;
         document.getElementById('example_notice').innerText = '已修改示例单元参数：示例 Qes/Qms 已清除，避免隐藏示例值参与修正。补齐实测大信号参数后会重新启用位移估算。';
         document.getElementById('example_notice').style.color = '#f59e0b';
-    } else if (['fs', 'vas', 'qts', 're', 'sd', 'xmax', 'qes', 'qms'].includes(id)) {
+    } else if (['fs', 'vas', 'qts', 're', 'sd', 'xmax', 'qes', 'qms', 'le'].includes(id)) {
         exampleActive = false;
         document.getElementById('example_notice').innerText = '当前为自定义输入；请核对全部参数来源，示例数值不再作为缺失项的默认补全。';
         document.getElementById('example_notice').style.color = 'var(--text-sub)';
     }
 }
 
-function initEngine() {
-    const toggleBox = document.getElementById('advanced_toggle');
-    const chk = document.getElementById('chk_advanced');
-    const panel = document.getElementById('advanced_panel');
-    chk.addEventListener('change', () => { panel.style.display = chk.checked ? 'grid' : 'none'; });
-    toggleBox.addEventListener('click', (e) => {
-        if (e.target === toggleBox) {
-            chk.checked = !chk.checked;
-            chk.dispatchEvent(new Event('change'));
-        }
+function bindZmaSlot(inputId, slotKey, legendId) {
+    document.getElementById(inputId).addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            const reVal = Number(document.getElementById('re').value);
+            const res = PhysicsEngine.parseZmaText(reader.result, reVal);
+            if (res.error) {
+                showInputFeedback(res.error, true);
+                return;
+            }
+            measuredSlots[slotKey] = { raw: reader.result, name: file.name };
+            document.getElementById(legendId).style.display = 'inline';
+            document.getElementById('btn_clear_zma').style.display = 'inline-flex';
+            executeEvaluation();
+        };
+        reader.readAsText(file);
+        e.target.value = '';
     });
-
-    ['fs','vas','qts','re','pe','xmax','sd','qes','rg','qms','v_cad','v_driver','f_cross']
-        .forEach(id => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.addEventListener('input', handleDriverEdit);
-            el.addEventListener('input', scheduleEval);
-        });
-    ['target_mode','tuning_mode','filter_family','slope','fill_mode']
-        .forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('change', scheduleEval); });
-
-    document.getElementById('filter_family').addEventListener('change', updateCrossRangeTip);
-    onVolChange();
-    updateCrossRangeTip();
-    executeEvaluation();
 }
 
 function onVolChange() {
@@ -1351,356 +1722,899 @@ function updateCottonHint() {
     const v_cad = parseFloat(document.getElementById('v_cad').value) || 0;
     const v_driver = parseFloat(document.getElementById('v_driver').value) || 0;
     const v_net = Math.max(0, v_cad - v_driver);
-    const mode = document.getElementById('fill_mode').value;
-    const el = document.getElementById('cotton_hint');
-
-    if (v_net <= 0) {
-        el.innerText = "净容积过小";
-        el.style.color = "var(--danger)";
-        return;
-    }
-
-    el.style.color = "#38bdf8";
-    if (mode === "normal") {
-        const g = Math.round(v_net * 12);
-        el.innerText = `建议准备约 ${g}g ~ ${g + 2}g 蓬松吸音棉，均匀梳开填入腔体中后部。`;
-    } else if (mode === "dense") {
-        const g = Math.round(v_net * 22);
-        el.innerText = `建议准备约 ${g}g ~ ${g + 4}g 吸音棉，压实填充于后腔，以提供最大等效顺性。`;
-    } else if (mode === "wall") {
-        el.innerText = "仅在内壁贴覆 3~5mm 薄型阻尼毛毡或波浪棉，中心留空保证气流畅通。";
-    } else {
-        el.innerText = "纯空箱状态，无纤维阻尼，等效物理顺性无增益。";
+    const fillMode = document.getElementById('fill_mode').value;
+    const fill = PhysicsEngine.getFillParam(fillMode);
+    const v_eff = v_net * fill.kv;
+    const hintEl = document.getElementById('cotton_hint');
+    if (hintEl) {
+        hintEl.innerText = `当前实际净容积 V_net = ${v_net.toFixed(2)} L · 经验等效容积 V_eff ≈ ${v_eff.toFixed(2)} L（kv=${fill.kv.toFixed(2)}，Qb≈${fill.Qb.toFixed(0)}）`;
     }
 }
 
 function updateCrossRangeTip() {
+    const family = document.getElementById('filter_family').value;
+    const nominalHint = document.getElementById('cross_nominal_hint');
+    if (nominalHint) {
+        nominalHint.innerText = family === 'BW' ? 'BW 标称点 −3.01 dB' : 'LR 标称点 −6.02 dB';
+    }
+    const fs = parseFloat(document.getElementById('fs').value);
+    const fCross = parseFloat(document.getElementById('f_cross').value);
     const tip = document.getElementById('cross_range_tip');
-    tip.style.color = 'var(--text-sub)';
-    const family = document.getElementById('filter_family')?.value || 'LR';
-    document.getElementById('cross_nominal_hint').innerText = `${family} 标称点 ${PhysicsEngine.filterNominalDb(family).toFixed(2)} dB`;
-    tip.innerHTML = '探索下限与留余量默认起点分开计算；该值不是绝对安全线。分频与功率不会改变容积窗口，但会改变推荐折中容积的候选复核结果。';
+    if (!tip) return;
+    if (Number.isFinite(fs) && fs > 0 && Number.isFinite(fCross) && fCross > 0) {
+        tip.innerText = `当前标称点 ${fCross} Hz（约为自由空气 Fs 的 ${(fCross / fs).toFixed(2)} 倍），具体兼容性以实际净容积 Fc 为准。`;
+    } else {
+        tip.innerText = '当前实际容积的模型试调起点将在运行后显示。';
+    }
 }
 
-function syncDriverDefaults() {
-    const size = parseFloat(document.getElementById('driver_size').value);
-    const presets = {
-        2.5: { fs: 135, vas: 0.55, qts: 0.46, qes: 0.52, qms: 4.2, sd: 22, xmax: 1.2, pe: 25, f_cross: 350, v_cad: 0.50, v_driver: 0.05 },
-        3.0: { fs: 115, vas: 1.10, qts: 0.42, qes: 0.47, qms: 4.2, sd: 32, xmax: 1.8, pe: 30, f_cross: 280, v_cad: 0.95, v_driver: 0.08 },
-        3.5: { fs: 85, vas: 2.20, qts: 0.35, qes: 0.38, qms: 4.2, sd: 45, xmax: 2.0, pe: 35, f_cross: 250, v_cad: 1.45, v_driver: 0.10 },
-        4.0: { fs: 65, vas: 4.20, qts: 0.32, qes: 0.35, qms: 4.2, sd: 58, xmax: 2.5, pe: 45, f_cross: 180, v_cad: 2.30, v_driver: 0.14 }
+function showInputFeedback(msg, isError = true, isWarn = false) {
+    const el = document.getElementById('input_feedback');
+    if (!el) return;
+    if (!msg) {
+        el.style.display = 'none';
+        el.innerText = '';
+        el.classList.remove('warn');
+        return;
+    }
+    el.style.display = 'block';
+    el.innerText = msg;
+    el.classList.toggle('warn', isWarn && !isError);
+}
+
+function setResultsStale(stale) {
+    document.querySelectorAll('.result-section').forEach(sec => sec.classList.toggle('stale-results', stale));
+}
+
+function numVal(id) {
+    const v = parseFloat(document.getElementById(id).value);
+    return Number.isFinite(v) ? v : NaN;
+}
+
+function readInputs() {
+    const v_cad = numVal('v_cad');
+    const v_driver = numVal('v_driver');
+    return {
+        driver_size: parseFloat(document.getElementById('driver_size').value) || 3.0,
+        Fs: numVal('fs'),
+        Vas: numVal('vas'),
+        Qts: numVal('qts'),
+        Re: numVal('re'),
+        Pe: numVal('pe'),
+        Xmax: numVal('xmax'),
+        Sd: numVal('sd'),
+        Qes: numVal('qes'),
+        Qms: numVal('qms'),
+        Rg: numVal('rg'),
+        Le: numVal('le'),
+        v_cad,
+        v_driver: Number.isFinite(v_driver) ? v_driver : 0,
+        v_net: v_cad - (Number.isFinite(v_driver) ? v_driver : 0),
+        target_mode: document.getElementById('target_mode').value,
+        tuning_mode: document.getElementById('tuning_mode').value,
+        f_cross: numVal('f_cross'),
+        filter_family: document.getElementById('filter_family').value,
+        slope: parseInt(document.getElementById('slope').value, 10) || 24,
+        fill_mode: document.getElementById('fill_mode').value
     };
-    const p = presets[size] || presets[3.0];
-    Object.entries(p).forEach(([id, value]) => { document.getElementById(id).value = value; });
-    document.getElementById('rg').value = '';
-    exampleActive = true;
-    const notice = document.getElementById('example_notice');
-    notice.innerText = `当前为 ${size.toFixed(1)} 英寸示例参数，仅用于演示，不代表你的单元。修改示例单元参数时会清除示例 Qes/Qms，请补入实测值。`;
-    notice.style.color = '#f59e0b';
+}
+
+// ==================== 仪表区绘制 ====================
+function renderVolumeSection(d, box, bounds, optimum, raw) {
+    const region = PhysicsEngine.getVolumeRegion(bounds, raw.v_net);
+    const regionMeta = {
+        'no-solution': { label: '参考窗口不可达', bg: '#7f1d1d', color: '#fecaca', desc: '当前上限内未达到保守参考区间' },
+        'below-conservative': { label: '低于保守下限', bg: '#991b1b', color: '#fee2e2', desc: 'V_net < V_hard_min，Fc 与 Qtc 明显偏高' },
+        'opt-unreachable': { label: '完整推荐窗口不可达', bg: '#b45309', color: '#fef3c7', desc: '已过保守参考，但推荐参考不可达' },
+        'transition': { label: '过渡可用区', bg: '#b45309', color: '#fef3c7', desc: 'V_hard_min ≤ V_net < V_opt_min，建议配合高通斜率与实测检查' },
+        'recommended': { label: '推荐适用窗口', bg: '#166534', color: '#dcfce7', desc: '位于统一小信号推荐窗口内' },
+        'diminishing': { label: '容积收益递减区', bg: '#0369a1', color: '#e0f2fe', desc: 'V_opt_max < V_net ≤ V_hard_max，继续加大容积对 Fc/Qtc 改善趋缓' },
+        'beyond-hard': { label: '超出参考上限', bg: '#991b1b', color: '#fee2e2', desc: 'V_net > V_hard_max（接近施工上限或 Qts 饱和）' }
+    };
+    const meta = regionMeta[region];
+    const tagEl = document.getElementById('status_tag');
+    tagEl.innerText = meta.label;
+    tagEl.style.background = meta.bg;
+    tagEl.style.color = meta.color;
+
+    const peakDb = PhysicsEngine.getBoxPeakDb(box.Qtc);
+    document.getElementById('status_tag_row').innerHTML = [
+        `净容积 V_net = ${raw.v_net.toFixed(2)} L`,
+        `等效 V_eff = ${box.V_eff.toFixed(2)} L`,
+        `Fc = ${box.Fc.toFixed(1)} Hz`,
+        `Qtc = ${box.Qtc.toFixed(2)}${peakDb > 0.05 ? ` (+${peakDb.toFixed(1)} dB)` : ''}`,
+        `α = ${box.alpha.toFixed(2)}`,
+        d.hasLoopData ? `回路修正 Qts = ${d.Qts.toFixed(2)}` : `输入 Qts = ${d.Qts.toFixed(2)}`
+    ].map(t => `<span class="status-pill">${t}</span>`).join('');
+
+    const scale = PhysicsEngine.getGaugeScale(bounds, raw.v_net, optimum);
+    const canvas = document.getElementById('gradient_canvas');
+    const dpr = window.devicePixelRatio || 1;
+    const cssW = Math.max(260, canvas.clientWidth || 720);
+    const cssH = 28;
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const stops = PhysicsEngine.getGaugeStops(bounds, scale.scaleMax);
+    const grad = ctx.createLinearGradient(0, 0, cssW, 0);
+    stops.forEach(s => grad.addColorStop(s.offset, s.color));
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    const ptrPct = Math.max(0, Math.min(100, (raw.v_net / scale.scaleMax) * 100));
+    document.getElementById('pointer').style.left = `${ptrPct}%`;
+    document.getElementById('pointer_txt').innerText = `${raw.v_net.toFixed(2)} L`;
+
+    const optMarker = document.getElementById('optimum_marker');
+    if (optimum && Number.isFinite(optimum.volume)) {
+        optMarker.style.display = 'block';
+        optMarker.style.left = `${Math.max(0, Math.min(100, (optimum.volume / scale.scaleMax) * 100))}%`;
+    } else {
+        optMarker.style.display = 'none';
+    }
+
+    const ruler = document.getElementById('dynamic_ruler');
+    const nodes = [];
+    const totalMinor = Math.round(scale.scaleMax / scale.minorStep);
+    for (let i = 0; i <= totalMinor; i++) {
+        const val = i * scale.minorStep;
+        if (val > scale.scaleMax + 1e-9) break;
+        const pct = (val / scale.scaleMax) * 100;
+        const isMajor = i % 2 === 0;
+        nodes.push(`<div class="ruler-node" style="left:${pct.toFixed(2)}%">` +
+            `<div class="${isMajor ? 'ruler-mark-major' : 'ruler-mark-minor'}"></div>` +
+            `${isMajor ? `<span class="ruler-val">${val.toFixed(scale.majorStep < 0.5 ? 2 : 1)}L</span>` : ''}</div>`);
+    }
+    ruler.innerHTML = nodes.join('');
+
+    const optSummary = document.getElementById('optimum_summary');
+    if (optimum && Number.isFinite(optimum.volume)) {
+        optSummary.innerHTML = `<b>推荐折中容积：${optimum.volume.toFixed(2)} L</b>（${optimum.boundary}，Fc=${optimum.box.Fc.toFixed(1)} Hz，Qtc=${optimum.box.Qtc.toFixed(2)}）· ${optimum.reason}`;
+    } else {
+        optSummary.innerHTML = `<b>推荐折中容积：暂无</b> · ${optimum.reason}`;
+    }
+
+    const fmtB = (v) => v === null ? '不可达' : `${v.toFixed(2)} L`;
+    document.getElementById('bounds_grid').innerHTML = [
+        { title: '保守参考下限 V_hard_min', val: fmtB(bounds.V_hard_min), color: '#f59e0b', desc: 'Fc ≤ 2.5×Fs 且 Qtc ≤ 1.25' },
+        { title: '推荐窗口下限 V_opt_min', val: fmtB(bounds.V_opt_min), color: '#4ade80', desc: 'Fc ≤ 2.0×Fs 且 Qtc ≤ 0.90' },
+        { title: '推荐窗口上限 V_opt_max', val: fmtB(bounds.V_opt_max), color: '#38bdf8', desc: 'Qtc ≤ 0.78 或 α ≤ 1.25（受施工上限封顶）' },
+        { title: '有效参考上限 V_hard_max', val: fmtB(bounds.V_hard_max), color: '#cbd5e1', desc: `施工上限 ${bounds.ceiling.toFixed(1)} L / Qts 饱和` }
+    ].map(c => `<div class="bound-card"><div class="bound-card-title">${c.title}</div>` +
+        `<div class="bound-card-val" style="color:${c.color};">${c.val}</div>` +
+        `<div class="bound-card-desc">${c.desc}</div></div>`).join('');
+
+    const qtcChar = PhysicsEngine.qtcCharacter(box.Qtc, peakDb);
+    const notes = [];
+    notes.push(`<b>箱体状态解读（${meta.label}）</b>：${meta.desc}。二阶特征属于 <b>${qtcChar.title}</b>——${qtcChar.desc}`);
+    if (bounds.flags.length) notes.push(`<b>窗口边界说明</b>：${bounds.flags.join('；')}。`);
+    if (bounds.noReasons.length) notes.push(`<b>不可达原因</b>：${bounds.noReasons.join('；')}。`);
+    document.getElementById('analysis_text').innerHTML = notes.join('<br>');
+}
+
+// ==================== 分频与摘要渲染 ====================
+function renderPlayerSummary(d, box, bounds, optimum, crossover, raw) {
+    const cur = crossover.current;
+    const regionText = {
+        'no-solution': '参考窗口不可达',
+        'below-conservative': '低于保守参考下限',
+        'opt-unreachable': '完整推荐窗口不可达',
+        'transition': '过渡可用区',
+        'recommended': '位于推荐适用窗口',
+        'diminishing': '容积收益递减区',
+        'beyond-hard': '超出施工/饱和上限'
+    }[PhysicsEngine.getVolumeRegion(bounds, raw.v_net)];
+
+    const dispCard = cur.exc.available
+        ? `${cur.exc.maxDisp.toFixed(2)} / ${d.Xmax.toFixed(1)} mm (${((cur.exc.maxDisp / d.Xmax) * 100).toFixed(0)}%)`
+        : '大信号参数不全（未算）';
+    const dispNote = cur.exc.available
+        ? `最不利点约 ${Math.round(cur.exc.worstFreq)} Hz；输入余量 ${cur.inputMarginDb >= 0 ? '+' : ''}${cur.inputMarginDb.toFixed(1)} dB`
+        : `缺少：${(cur.exc.missing || []).join(' / ')}`;
+
+    const optVal = optimum && Number.isFinite(optimum.volume)
+        ? `${optimum.volume.toFixed(2)} L`
+        : '推荐窗口不可达';
+    const startRef = crossover.rows.find(r => r.family === raw.filter_family && r.slope === raw.slope);
+    const startTxt = startRef && startRef.defaultStart
+        ? `${crossover.currentLabel} 留余量建议起点 ${startRef.defaultStart} Hz`
+        : (startRef && startRef.combinedStart ? `${crossover.currentLabel} 探索下限 ${startRef.combinedStart} Hz` : '当前筛选无自动起点，请看下表');
+
+    document.getElementById('player_summary_grid').innerHTML = `
+        <div class="player-summary-item">
+            <div class="player-summary-label">① 实际净容积箱体状态</div>
+            <div class="player-summary-value">Fc = ${box.Fc.toFixed(1)} Hz · Qtc = ${box.Qtc.toFixed(2)}</div>
+            <div class="player-summary-note">V_net = ${raw.v_net.toFixed(2)} L（${regionText}）</div>
+        </div>
+        <div class="player-summary-item">
+            <div class="player-summary-label">② 当前分频（${raw.f_cross} Hz ${crossover.currentLabel}）</div>
+            <div class="player-summary-value">${cur.combinedPass ? '模型初筛通过' : '模型初筛未全过'} · ${dispCard}</div>
+            <div class="player-summary-note">Fc 电平 ${cur.response.fcDb.toFixed(1)} dB · 1.5×点箱体滚降 ${cur.response.earlyBoxDb.toFixed(2)} dB · ${dispNote}</div>
+        </div>
+        <div class="player-summary-item">
+            <div class="player-summary-label">③ 优化参考与分频起点</div>
+            <div class="player-summary-value">折中容积 ${optVal}</div>
+            <div class="player-summary-note">${startTxt}</div>
+        </div>`;
+}
+
+function renderCrossoverAdvice(d, box, crossover, raw) {
+    const cur = crossover.current;
+    const thd2 = cur.exc.available ? PhysicsEngine.getTHD2(cur.exc.maxDisp, d.Sd, raw.v_net) : null;
+    const statusStr = cur.combinedPass
+        ? '<span style="color:#4ade80; font-weight:bold;">当前分频通过本调音策略初筛</span>'
+        : `<span style="color:#f59e0b; font-weight:bold;">未全通过：${cur.failures.concat(cur.displacementPass === false ? [`峰值位移 ${cur.exc.maxDisp.toFixed(2)} mm 超策略阈值`] : []).join('；') || '请见下表'}</span>`;
+
+    const rowsHtml = crossover.rows.map(r => {
+        const isCur = r.family === raw.filter_family && r.slope === raw.slope;
+        const fmt = v => v === null ? '--' : `${v} Hz`;
+        return `<tr class="${isCur ? 'highlight' : ''}">
+            <td>${r.label}${isCur ? ' (当前)' : ''}</td>
+            <td>${fmt(r.responseStart)}</td>
+            <td>${d.largeSignalReady ? fmt(r.displacementStart) : '未启用'}</td>
+            <td>${fmt(r.combinedStart)}</td>
+            <td>${fmt(r.defaultStart)}</td>
+            <td style="text-align:left; font-size:0.72rem;">${r.limiting}</td>
+        </tr>`;
+    }).join('');
+
+    document.getElementById('crossover_advice_content').innerHTML = `
+        <div class="review-item">
+            <div class="review-item-title"><span>当前工况：${raw.f_cross} Hz ${crossover.currentLabel}（${PhysicsEngine.TUNING_LABELS[raw.tuning_mode]}）</span>${statusStr}</div>
+            <div>
+                • <b>合成频响</b>：Fc (${box.Fc.toFixed(1)} Hz) 处 ${cur.response.fcDb.toFixed(1)} dB；标称点 (${raw.f_cross} Hz) 处 ${cur.response.crossDb.toFixed(1)} dB；1.5×标称点 (${Math.round(cur.response.earlyFrequency)} Hz) 箱体附加滚降 ${cur.response.earlyBoxDb.toFixed(2)} dB；最大正峰 +${cur.response.positivePeakDb.toFixed(2)} dB（约 ${Math.round(cur.response.maxFreq)} Hz）。<br>
+                • <b>斜率提示</b>：${PhysicsEngine.slopeAdvice(cur.response, raw.f_cross, raw.tuning_mode)}<br>
+                • <b>大信号位移与空气非线性</b>：${cur.exc.available
+                    ? `Pe=${raw.Pe} W (Vin≈${Math.sqrt(2 * raw.Pe * d.Re).toFixed(1)} Vpeak) 下最大单向位移 <b>${cur.exc.maxDisp.toFixed(2)} mm</b>（约 ${Math.round(cur.exc.worstFreq)} Hz），占 Xmax (${d.Xmax.toFixed(1)} mm) 的 <b>${((cur.exc.maxDisp / d.Xmax) * 100).toFixed(0)}%</b>；箱内空气压缩二阶谐波估算 THD2 ≈ <b>${thd2.toFixed(2)}%</b>（仅供参考，非全部机械/热保护）。`
+                    : `未启用（缺少：${(cur.exc.missing || []).join('、')}）。`}
+            </div>
+        </div>
+        <div class="slope-table-box">
+            <div class="slope-table-title"><span>不同滤波器族与斜率对比（5 Hz 扫描）</span><span>默认起点含额外通带与位移余量</span></div>
+            <table class="minvol-table">
+                <thead><tr><th>滤波器</th><th>频响下限</th><th>位移下限</th><th>综合下限</th><th>留余量起点</th><th style="text-align:left;">主控限制项</th></tr></thead>
+                <tbody>${rowsHtml}</tbody>
+            </table>
+        </div>`;
+}
+
+function renderAPAdvice(ap) {
+    const el = document.getElementById('ap_advice_content');
+    if (!ap.suggested) {
+        el.innerHTML = `<div class="review-item">当前实际净容积下模型未触发 AP 改造条件（Qtc 未达 0.95 且净容积未低于推荐下限）。密闭方案仍是可优先验证的常规路径；若实测仍发现中低频谐振偏强或空间受限，再考虑 AP 实验。</div>`;
+        return;
+    }
+    const holeTxt = ap.available
+        ? `建议试验开孔总面积约 <b>${ap.areaMin.toFixed(1)} ～ ${ap.areaMax.toFixed(1)} cm²</b>（等效单圆孔径约 <b>${ap.diameterMin.toFixed(1)} ～ ${ap.diameterMax.toFixed(1)} mm</b>，约为 Sd 的 15%～20%）。`
+        : '当前 Sd 缺失，无法给出绝对开孔面积估算（经验参考约为 Sd 的 15%～20%）。';
+    el.innerHTML = `
+        <div class="review-item">
+            <div class="review-item-title"><span>触发原因</span><span style="color:#f59e0b;">实验建议（非精确解析模型）</span></div>
+            <div>• ${ap.reasons.join('；')}。<br>• ${holeTxt}<br>• <b>实操闭环</b>：开孔处需覆高流阻透声阻尼材料（如双层斜纹布/高密度毛毡/专业 AP 阻尼棉），并通过<b>阻抗曲线实测</b>压低主峰且避免出现剧烈倒相双峰（可直接使用上方“对比 B”槽位验证）。</div>
+        </div>`;
+}
+
+// ==================== V84.1 阻抗曲线：平滑样条 + 外置峰标 + 悬停十字读数 ====================
+function prepareDisplayPoints(points, peakFreq, fToX, zToY) {
+    if (!points || points.length < 2) return [];
+    const sorted = [...points].sort((a, b) => a.f - b.f);
+    let clean = sorted;
+    if (sorted.length > 260) {
+        clean = [];
+        let lastX = -Infinity;
+        for (let i = 0; i < sorted.length; i++) {
+            const p = sorted[i];
+            const x = fToX(p.f);
+            const nearPeak = peakFreq && p.f >= peakFreq * 0.72 && p.f <= peakFreq * 1.38;
+            const minGap = nearPeak ? 1.5 : 3.2;
+            if (i === 0 || i === sorted.length - 1 || (x - lastX) >= minGap) {
+                if (!nearPeak && i > 1 && i < sorted.length - 2) {
+                    const medZ = PhysicsEngine.median([sorted[i - 1].z, p.z, sorted[i + 1].z]);
+                    clean.push({ f: p.f, z: medZ });
+                } else {
+                    clean.push({ f: p.f, z: p.z });
+                }
+                lastX = x;
+            }
+        }
+    }
+    const pts = [];
+    for (const p of clean) {
+        const x = fToX(p.f);
+        const y = zToY(p.z);
+        if (pts.length === 0) {
+            pts.push({ x, y, f: p.f, z: p.z });
+        } else {
+            const prev = pts[pts.length - 1];
+            if (x - prev.x >= 0.35) {
+                pts.push({ x, y, f: p.f, z: p.z });
+            } else if (p.z > prev.z) {
+                pts[pts.length - 1] = { x, y, f: p.f, z: p.z };
+            }
+        }
+    }
+    return pts;
+}
+
+function drawMonotoneSpline(ctx, pts, color, lineWidth, dash = [], alpha = 1.0) {
+    if (!pts || pts.length < 2) return;
+    const n = pts.length;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.setLineDash(dash);
+
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    if (n === 2) {
+        ctx.lineTo(pts[1].x, pts[1].y);
+        ctx.stroke();
+        ctx.restore();
+        return;
+    }
+
+    const h = new Array(n - 1);
+    const d = new Array(n - 1);
+    for (let i = 0; i < n - 1; i++) {
+        h[i] = Math.max(1e-6, pts[i + 1].x - pts[i].x);
+        d[i] = (pts[i + 1].y - pts[i].y) / h[i];
+    }
+
+    const m = new Array(n).fill(0);
+    m[0] = d[0];
+    m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) {
+        if (d[i - 1] * d[i] <= 0) {
+            m[i] = 0;
+        } else {
+            const w1 = 2 * h[i] + h[i - 1];
+            const w2 = h[i] + 2 * h[i - 1];
+            m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+        }
+    }
+    if (Math.abs(m[0]) > 3 * Math.abs(d[0])) m[0] = 3 * d[0];
+    if (Math.abs(m[n - 1]) > 3 * Math.abs(d[n - 2])) m[n - 1] = 3 * d[n - 2];
+
+    for (let i = 0; i < n - 1; i++) {
+        const hk = h[i];
+        const cp1x = pts[i].x + hk / 3;
+        const cp1y = pts[i].y + (m[i] * hk) / 3;
+        const cp2x = pts[i + 1].x - hk / 3;
+        const cp2y = pts[i + 1].y - (m[i + 1] * hk) / 3;
+        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, pts[i + 1].x, pts[i + 1].y);
+    }
+    ctx.stroke();
+    ctx.restore();
+}
+
+function interpZAtFreq(pts, fTarget) {
+    if (!pts || pts.length < 2) return null;
+    if (fTarget < pts[0].f || fTarget > pts[pts.length - 1].f) return null;
+    let lo = 0, hi = pts.length - 1;
+    while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (pts[mid].f <= fTarget) lo = mid; else hi = mid;
+    }
+    const a = pts[lo], b = pts[hi];
+    const span = Math.log(b.f) - Math.log(a.f);
+    if (span <= 1e-9) return a.z;
+    const t = (Math.log(fTarget) - Math.log(a.f)) / span;
+    return a.z + t * (b.z - a.z);
+}
+
+function drawImpedanceCanvas(hoverFreq = null) {
+    if (!impRenderCache) return;
+    const { sim, parsed, analyzed, yMax, hasMeasured, showSimFree, showSimBox } = impRenderCache;
+
+    const canvas = document.getElementById('impedance_canvas');
+    const dpr = window.devicePixelRatio || 1;
+    const cssW = Math.max(280, canvas.clientWidth || 760);
+    const cssH = 280;
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const pad = { l: 48, r: 18, t: 16, b: 32 };
+    const plotW = cssW - pad.l - pad.r;
+    const plotH = cssH - pad.t - pad.b;
+    const logMin = Math.log10(20), logMax = Math.log10(20000);
+    const fToX = f => pad.l + ((Math.log10(Math.max(20, Math.min(20000, f))) - logMin) / (logMax - logMin)) * plotW;
+    const zToY = z => pad.t + plotH - Math.max(0, Math.min(1, z / yMax)) * plotH;
+
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    // 网格与高可读性刻度（11.5px）
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.5px Consolas, Monaco, monospace';
+
+    const gridFreqs = [20, 30, 50, 100, 200, 300, 500, 1000, 2000, 5000, 10000, 20000];
+    const labelFreqs = new Set([20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]);
+    ctx.textAlign = 'center';
+    gridFreqs.forEach(f => {
+        const x = fToX(f);
+        ctx.beginPath();
+        ctx.moveTo(x, pad.t);
+        ctx.lineTo(x, pad.t + plotH);
+        ctx.stroke();
+        if (labelFreqs.has(f)) {
+            ctx.fillText(f >= 1000 ? `${f / 1000}k` : `${f}`, x, cssH - 10);
+        }
+    });
+
+    ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i++) {
+        const val = (yMax * i) / 4;
+        const y = zToY(val);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(pad.l + plotW, y);
+        ctx.stroke();
+        ctx.fillText(`${val.toFixed(yMax >= 20 ? 0 : 1)}Ω`, pad.l - 7, y + 4);
+    }
+
+    // 底层理论参考线（有实测时自动淡化）
+    const simAlpha = hasMeasured ? 0.32 : 0.92;
+    const simWidth = hasMeasured ? 1.2 : 1.9;
+    if (sim.available && showSimFree) {
+        const pts = sim.freqs.map((f, i) => ({ x: fToX(f), y: zToY(sim.freeZ[i]) }));
+        drawMonotoneSpline(ctx, pts, '#94a3b8', simWidth, [5, 4], simAlpha);
+    }
+    if (sim.available && showSimBox) {
+        const pts = sim.freqs.map((f, i) => ({ x: fToX(f), y: zToY(sim.boxZ[i]) }));
+        drawMonotoneSpline(ctx, pts, '#38bdf8', simWidth, [], simAlpha);
+    }
+
+    // 前景实测曲线（纯净平滑曲线 + 峰顶圆点与垂线，图内零文字遮挡）
+    const slotStyles = [
+        { key: 'free', color: '#c084fc', label: '实测·裸喇叭' },
+        { key: 'boxA', color: '#f59e0b', label: '实测·装箱A' },
+        { key: 'boxB', color: '#4ade80', label: '实测·对比B' }
+    ];
+    slotStyles.forEach(st => {
+        if (!parsed[st.key] || !analyzed[st.key]) return;
+        const peakF = analyzed[st.key].res.fAmp;
+        const pts = prepareDisplayPoints(parsed[st.key].points, peakF, fToX, zToY);
+        drawMonotoneSpline(ctx, pts, st.color, 2.3, [], 0.98);
+
+        const px = fToX(analyzed[st.key].res.f);
+        const py = zToY(analyzed[st.key].res.z);
+        ctx.save();
+        ctx.strokeStyle = st.color;
+        ctx.globalAlpha = 0.28;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, pad.t + plotH);
+        ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        ctx.setLineDash([]);
+        ctx.fillStyle = st.color;
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+    });
+
+    // 悬停十字准星与读数浮窗
+    if (hoverFreq !== null && hoverFreq >= 20 && hoverFreq <= 20000) {
+        const hx = fToX(hoverFreq);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(hx, pad.t);
+        ctx.lineTo(hx, pad.t + plotH);
+        ctx.stroke();
+        ctx.restore();
+
+        const rows = [];
+        slotStyles.forEach(st => {
+            if (parsed[st.key]) {
+                const zv = interpZAtFreq(parsed[st.key].points, hoverFreq);
+                if (zv !== null) rows.push({ color: st.color, text: `${st.label}: ${zv.toFixed(2)} Ω` });
+            }
+        });
+        if (sim.available && showSimBox) {
+            const simPts = sim.freqs.map((f, i) => ({ f, z: sim.boxZ[i] }));
+            const zv = interpZAtFreq(simPts, hoverFreq);
+            if (zv !== null) rows.push({ color: '#38bdf8', text: `理论·当前箱体: ${zv.toFixed(2)} Ω` });
+        }
+        if (sim.available && showSimFree) {
+            const simPts = sim.freqs.map((f, i) => ({ f, z: sim.freeZ[i] }));
+            const zv = interpZAtFreq(simPts, hoverFreq);
+            if (zv !== null) rows.push({ color: '#94a3b8', text: `理论·自由空气: ${zv.toFixed(2)} Ω` });
+        }
+
+        if (rows.length) {
+            ctx.save();
+            ctx.font = '11.5px Consolas, Monaco, monospace';
+            const headerTxt = `频率: ${hoverFreq >= 1000 ? (hoverFreq / 1000).toFixed(2) + ' kHz' : Math.round(hoverFreq) + ' Hz'}`;
+            let maxW = ctx.measureText(headerTxt).width;
+            rows.forEach(r => { maxW = Math.max(maxW, ctx.measureText(r.text).width + 14); });
+            const boxW = maxW + 18;
+            const boxH = 22 + rows.length * 16;
+            const onRight = hx > pad.l + plotW * 0.55;
+            const bx = onRight ? pad.l + 8 : cssW - pad.r - boxW - 8;
+            const by = pad.t + 6;
+
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect ? ctx.roundRect(bx, by, boxW, boxH, 4) : ctx.rect(bx, by, boxW, boxH);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(headerTxt, bx + 9, by + 16);
+            rows.forEach((r, idx) => {
+                const ry = by + 32 + idx * 16;
+                ctx.fillStyle = r.color;
+                ctx.beginPath();
+                ctx.arc(bx + 12, ry - 4, 3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillText(r.text, bx + 20, ry);
+            });
+            ctx.restore();
+        }
+    }
+}
+
+function renderImpedanceSection(d, box) {
+    const showSimFree = document.getElementById('chk_show_sim_free').checked;
+    const showSimBox = document.getElementById('chk_show_sim_box').checked;
+    const useSemiInd = document.getElementById('chk_semi_ind').checked;
+
+    const sim = PhysicsEngine.getImpedanceCurve(d, box, useSemiInd);
+    const reAlign = PhysicsEngine.isPositive(d.Re) ? d.Re : 4.0;
+
+    const parsed = {};
+    const analyzed = {};
+    ['free', 'boxA', 'boxB'].forEach(slot => {
+        if (measuredSlots[slot]) {
+            const p = PhysicsEngine.parseZmaText(measuredSlots[slot].raw, reAlign);
+            if (!p.error && p.points.length >= 5) {
+                parsed[slot] = p;
+                analyzed[slot] = PhysicsEngine.analyzeMeasuredCurve(p.points, p.isVos4Db);
+            }
+        }
+    });
+
+    const hasMeasured = !!(parsed.free || parsed.boxA || parsed.boxB);
+
+    let maxZ = 10;
+    if (sim.available && showSimFree) maxZ = Math.max(maxZ, ...sim.freeZ);
+    if (sim.available && showSimBox) maxZ = Math.max(maxZ, ...sim.boxZ);
+    if (parsed.free) maxZ = Math.max(maxZ, ...parsed.free.points.map(p => p.z));
+    if (parsed.boxA) maxZ = Math.max(maxZ, ...parsed.boxA.points.map(p => p.z));
+    if (parsed.boxB) maxZ = Math.max(maxZ, ...parsed.boxB.points.map(p => p.z));
+
+    const niceTop = (val) => {
+        const rawTop = val * 1.12;
+        const step = rawTop <= 15 ? 2 : (rawTop <= 35 ? 5 : (rawTop <= 80 ? 10 : 20));
+        return Math.ceil(rawTop / step) * step;
+    };
+    const yMax = niceTop(maxZ);
+
+    // 渲染画布外置峰标栏（大字号零遮挡）
+    const strip = document.getElementById('imp_peak_strip');
+    const chips = [];
+    const chipMeta = [
+        { key: 'free', color: '#c084fc', name: '裸喇叭 Fs' },
+        { key: 'boxA', color: '#f59e0b', name: '装箱 A Fc' },
+        { key: 'boxB', color: '#4ade80', name: '对比 B Fc' }
+    ];
+    chipMeta.forEach(cm => {
+        const an = analyzed[cm.key];
+        if (!an) return;
+        const unit = an.isVos4Db ? 'Ω(相对)' : 'Ω';
+        const qInfo = an.qFit ? ` · Q=${an.qFit.qts.toFixed(2)}` : '';
+        chips.push(`<span class="imp-peak-chip"><i class="imp-swatch" style="background:${cm.color};"></i>` +
+            `<b>${cm.name}</b>: ${an.res.f.toFixed(1)} Hz · ${an.res.z.toFixed(1)}${unit}${qInfo}</span>`);
+    });
+    if (sim.available && showSimBox && !hasMeasured) {
+        chips.push(`<span class="imp-peak-chip"><i class="imp-swatch" style="background:#38bdf8;"></i>` +
+            `<b>理论箱体 Fc</b>: ${sim.boxPeak.f.toFixed(1)} Hz · ${sim.boxPeak.z.toFixed(1)}Ω · Qtc=${box.Qtc.toFixed(2)}</span>`);
+    }
+    if (chips.length) {
+        strip.innerHTML = chips.join('');
+        strip.style.display = 'flex';
+    } else {
+        strip.innerHTML = '';
+        strip.style.display = 'none';
+    }
+
+    impRenderCache = { sim, parsed, analyzed, yMax, hasMeasured, showSimFree, showSimBox };
+    drawImpedanceCanvas(null);
+
+    // 四格客观指标卡
+    const fmtPeak = (an, fallbackLabel) => {
+        if (!an) return { val: '--', sub: fallbackLabel };
+        const qTxt = an.qFit ? ` · Q=${an.qFit.qts.toFixed(2)}` : '';
+        const unit = an.isVos4Db ? '（相对对齐Ω）' : 'Ω';
+        return {
+            val: `${an.res.f.toFixed(1)} Hz / ${an.res.z.toFixed(1)}${unit}`,
+            sub: `${an.res.method} · Rmin=${an.rMin.toFixed(2)}${unit}${qTxt}`
+        };
+    };
+    const freeStat = analyzed.free
+        ? fmtPeak(analyzed.free, '未导入')
+        : (sim.available ? { val: `${sim.freePeak.f.toFixed(1)} Hz (理论)`, sub: `峰值≈${sim.freePeak.z.toFixed(1)}Ω` } : { val: '--', sub: '需完整 Qes/Qms 或导入裸喇叭' });
+    const boxAStat = analyzed.boxA
+        ? fmtPeak(analyzed.boxA, '未导入')
+        : (sim.available ? { val: `${sim.boxPeak.f.toFixed(1)} Hz (理论)`, sub: `理论 Qtc=${box.Qtc.toFixed(2)}` } : { val: '--', sub: '未导入装箱 A' });
+    const boxBStat = analyzed.boxB
+        ? fmtPeak(analyzed.boxB, '未导入')
+        : { val: '--', sub: '未导入对比 B（加棉/AP/右声道）' };
+
+    let ratioVal = '--', ratioSub = '同时导入裸喇叭与装箱 A 可算实测 α';
+    if (analyzed.free && analyzed.boxA) {
+        const shift = analyzed.boxA.res.f / analyzed.free.res.f;
+        const alphaMeas = Math.pow(shift, 2) - 1;
+        ratioVal = `α_meas = ${alphaMeas.toFixed(2)}`;
+        ratioSub = `Fc/Fs = ${shift.toFixed(2)}×${d.Vas > 0 ? ` · 表观 Veff≈${(d.Vas / Math.max(0.05, alphaMeas)).toFixed(2)}L` : ''}`;
+    } else if (analyzed.boxA && analyzed.boxA.hfRatio10k) {
+        ratioVal = `Z@10k/Rmin = ${analyzed.boxA.hfRatio10k.toFixed(2)}×`;
+        ratioSub = '装箱 A 高频感抗爬升倍率';
+    } else if (sim.available) {
+        ratioVal = `α_模型 = ${box.alpha.toFixed(2)}`;
+        ratioSub = `模型预期 Fc/Fs = ${(box.Fc / d.Fs).toFixed(2)}×`;
+    }
+
+    document.getElementById('impedance_stats').innerHTML = [
+        { label: analyzed.free ? '实测·裸喇叭 Fs' : '理论·自由空气 Fs', ...freeStat },
+        { label: analyzed.boxA ? '实测·装箱 A Fc' : '理论·当前箱体 Fc', ...boxAStat },
+        { label: analyzed.boxB ? '实测·对比 B Fc' : '对比 B 状态', ...boxBStat },
+        { label: '频移顺性比 / 高频感抗', val: ratioVal, sub: ratioSub }
+    ].map(c => `<div class="imp-stat"><div class="imp-stat-label">${c.label}</div>` +
+        `<div class="imp-stat-val">${c.val}</div><div class="imp-stat-sub">${c.sub}</div></div>`).join('');
+
+    // 客观专业曲线解读（纯只读分析，不修改用户表单）
+    const diagLines = [];
+    if (!hasMeasured) {
+        diagLines.push('<b>当前仅显示理论阻抗曲线</b>：可导入 VOS4 .txt（dB 格式）或 REW/Limp .zma/.csv（Ω 格式），支持同时叠放裸喇叭、装箱 A 与对比 B 三条实测曲线；鼠标移至图内可实时读数。');
+        if (!sim.available) diagLines.push('注：展开“底层物理参数”并补齐 Re、Qes、Qms 后，即可生成理论阻抗对照线。');
+    } else {
+        if (exampleActive && (showSimFree || showSimBox)) {
+            diagLines.push('<span style="color:#f59e0b;"><b>参考提示</b>：当前理论虚/实线仍基于 3 英寸示例参数，已自动降暗作底层背景；下方所有实测峰值、Q 值与箱体诊断均 100% 独立提取自实测曲线。</span>');
+        }
+        if (analyzed.free) {
+            const f = analyzed.free;
+            const qStr = f.qFit
+                ? `实测自由空气参考：<b>Fs=${f.qFit.fs.toFixed(1)} Hz</b>、<b>Qms=${f.qFit.qms.toFixed(2)}</b>、<b>Qes=${f.qFit.qes.toFixed(2)}</b>、<b>Qts=${f.qFit.qts.toFixed(2)}</b>${f.isVos4Db ? '（VOS4 dB 按比值提取，仅 Re 需万用表实测）' : `（Rmin≈${f.rMin.toFixed(2)} Ω）`}。`
+                : `主峰位于 <b>${f.res.f.toFixed(1)} Hz</b>（${f.res.method}，峰谷比 ${f.peakRatio.toFixed(2)}×），未满足标准半功率拟合条件。`;
+            diagLines.push(`<b>① 裸喇叭实测</b>：${qStr}${f.res.hasLfCoupling ? ' 检测到 42 Hz 以下阻抗低于 Rmin×0.88，可能存在测量夹具接触或极低频耦合干扰。' : ''}`);
+        }
+
+        const describeBox = (tag, an) => {
+            const qStr = an.qFit
+                ? `表观箱体品质因数 <b>Qtc ≈ ${an.qFit.qts.toFixed(2)}</b>（Qmc≈${an.qFit.qms.toFixed(2)}，Qec≈${an.qFit.qes.toFixed(2)}）`
+                : `峰谷比 ${an.peakRatio.toFixed(2)}×`;
+            const extra = [];
+            if (an.secondaryPeaks.length) {
+                const sp = an.secondaryPeaks[0];
+                extra.push(`在 <b>${sp.f.toFixed(1)} Hz</b> 检测到显著次级峰/鞍部（谷深达主峰突起的 ${(sp.riseRatio * 100).toFixed(0)}%），符合箱体漏气、AP 阻尼孔声学耦合或腔体寄生谐振特征；此时单峰 Qtc 读数仅供参考`);
+            }
+            if (an.glitches.length) {
+                extra.push(`在 ${an.glitches.map(g => `${Math.round(g.f)} Hz`).join('、')} 出现窄带中频小毛刺（局部突起 >12%），可能来自折环/防尘帽分割、引线拍打或安装板谐振`);
+            }
+            if (an.hfRatio10k) {
+                extra.push(`高频感抗爬升 Z@10kHz / Rmin ≈ ${an.hfRatio10k.toFixed(2)}×`);
+            }
+            return `<b>${tag}</b>：实测主峰 <b>Fc = ${an.res.f.toFixed(1)} Hz</b>（${an.res.method}），${qStr}。${extra.length ? extra.join('；') + '。' : '谐振形态单峰干净，未见明显漏气双峰或中频杂波。'}`;
+        };
+
+        if (analyzed.boxA) {
+            diagLines.push(describeBox('② 装箱 A 实测诊断', analyzed.boxA));
+            if (analyzed.free) {
+                const shift = analyzed.boxA.res.f / analyzed.free.res.f;
+                const alphaM = Math.pow(shift, 2) - 1;
+                if (shift < 1.03) {
+                    diagLines.push(`<span style="color:#f59e0b;"><b>箱体刚度检查</b>：装箱 A 峰频仅比无箱高 ${((shift - 1) * 100).toFixed(1)}%，提示可能存在明显漏气、未封闭通道，或测试箱容积相对单元 Vas 过大。</span>`);
+                } else {
+                    const qmFree = analyzed.free.qFit ? analyzed.free.qFit.qms : null;
+                    const qmBox = analyzed.boxA.qFit ? analyzed.boxA.qFit.qms : null;
+                    const dampNote = (qmFree && qmBox && qmBox < qmFree * shift * 0.80)
+                        ? `；且装箱机械/声学 Qmc (${qmBox.toFixed(2)}) 低于纯空气弹簧预期 (${(qmFree * shift).toFixed(2)})，说明腔体阻尼或吸音耗散已生效`
+                        : '';
+                    const vasRef = box.V_eff > 0 ? `（若按当前界面 V_eff=${box.V_eff.toFixed(2)}L 折算，对应表观 Vas ≈ ${(box.V_eff * alphaM).toFixed(2)} L）` : '';
+                    diagLines.push(`<b>容积顺性反演</b>：Fc/Fs = ${shift.toFixed(2)}×，对应实测顺性比 <b>α_meas = ${alphaM.toFixed(2)}</b>${vasRef}${dampNote}。`);
+                }
+            }
+        }
+
+        if (analyzed.boxB) {
+            diagLines.push(describeBox('③ 对比 B 实测诊断', analyzed.boxB));
+            if (analyzed.boxA) {
+                const dFc = analyzed.boxB.res.f - analyzed.boxA.res.f;
+                const dFcPct = (dFc / analyzed.boxA.res.f) * 100;
+                const dZPct = ((analyzed.boxB.res.z - analyzed.boxA.res.z) / analyzed.boxA.res.z) * 100;
+                const qA = analyzed.boxA.qFit ? analyzed.boxA.qFit.qts : null;
+                const qB = analyzed.boxB.qFit ? analyzed.boxB.qFit.qts : null;
+                let cmpNote = `对比 B 相对装箱 A：Fc 变化 <b>${dFc >= 0 ? '+' : ''}${dFc.toFixed(1)} Hz (${dFcPct >= 0 ? '+' : ''}${dFcPct.toFixed(1)}%)</b>，峰值阻抗变化 <b>${dZPct >= 0 ? '+' : ''}${dZPct.toFixed(1)}%</b>`;
+                if (qA && qB) cmpNote += `，Qtc 由 ${qA.toFixed(2)} 变为 ${qB.toFixed(2)}`;
+                if (Math.abs(dFcPct) <= 2.0 && Math.abs(dZPct) <= 5.0) {
+                    cmpNote += '——两条曲线高度重合；若为左右声道对比，表明两腔体净容积与气密性一致性良好。';
+                } else if (dFcPct < -2.0 && dZPct < -10) {
+                    cmpNote += '——峰频下降且峰值压低，符合增加吸音棉（等温膨胀增大等效容积 + 增加阻尼）或引入受控 AP 泄压阻尼的特征。';
+                } else if (dZPct < -18) {
+                    cmpNote += '——峰高显著回落而峰频变化不大，说明附加了较强的纯声阻耗散（例如阻尼层/AP 孔流阻）。';
+                } else {
+                    cmpNote += '——存在可测容积或边界损耗差异，建议核对填充量、密封胶圈或左右腔净容积差。';
+                }
+                diagLines.push(`<b>④ A / B 实测差异对比</b>：${cmpNote}`);
+            }
+        }
+
+        if (!exampleActive && sim.available && showSimBox && analyzed.boxA) {
+            const diffHz = analyzed.boxA.res.f - sim.boxPeak.f;
+            const diffQtc = analyzed.boxA.qFit ? (analyzed.boxA.qFit.qts - box.Qtc) : null;
+            diagLines.push(`<b>模型辅助对照（仅供参考）</b>：实测装箱 A 峰频与当前模型预期（${sim.boxPeak.f.toFixed(1)} Hz）相差 ${diffHz >= 0 ? '+' : ''}${diffHz.toFixed(1)} Hz${diffQtc !== null ? `，表观 Qtc 相差 ${diffQtc >= 0 ? '+' : ''}${diffQtc.toFixed(2)}` : ''}；若偏差较大，通常来自倒模实际净容积误差、吸音棉 kv 差异或腔体微渗漏。`);
+        }
+    }
+    document.getElementById('impedance_diag').innerHTML = diagLines.join('<br>');
+}
+
+// ==================== 主评估入口与导出 ====================
+function executeEvaluation() {
+    const raw = readInputs();
+    if (!PhysicsEngine.isPositive(raw.Fs) || !PhysicsEngine.isPositive(raw.Vas) ||
+        !PhysicsEngine.isPositive(raw.Qts) || raw.Qts >= 5) {
+        showInputFeedback('请输入大于 0 的有效 Fs、Vas 与 Qts（Qts 应小于 5）。', true);
+        setResultsStale(true);
+        return;
+    }
+    if (!PhysicsEngine.isPositive(raw.v_cad) || raw.v_driver < 0 || raw.v_net <= 0.02) {
+        showInputFeedback('倒模净容积 V_net（总容积 − 单元占位）必须大于 0.02 L。', true);
+        setResultsStale(true);
+        return;
+    }
+    if (!PhysicsEngine.isPositive(raw.f_cross) || raw.f_cross < 20 || raw.f_cross > 5000) {
+        showInputFeedback('请输入 20～5000 Hz 之间的 DSP 高通标称频率。', true);
+        setResultsStale(true);
+        return;
+    }
+
+    const d = PhysicsEngine.normalize(raw);
+    if (d.qConsistent === false) {
+        showInputFeedback(`提示：输入的 Qts (${raw.Qts.toFixed(2)}) 与 Qes·Qms/(Qes+Qms) = ${d.expectedQts.toFixed(2)} 相差超过 8%；当 Qes/Qms 完整时，模型内部采用回路修正后的 Qts=${d.Qts.toFixed(2)}。`, false, true);
+    } else {
+        showInputFeedback('');
+    }
+    setResultsStale(false);
+
+    const box = PhysicsEngine.getBoxState(d, raw.v_net, raw.fill_mode);
+    const bounds = PhysicsEngine.solveSystemBounds(raw, raw.fill_mode, raw.driver_size);
+    const optimum = PhysicsEngine.solveOptimumVolume(
+        d, bounds, raw.fill_mode, raw.f_cross, raw.target_mode,
+        raw.slope, raw.Pe, raw.tuning_mode, raw.filter_family
+    );
+    const crossover = PhysicsEngine.analyzeCrossover(
+        d, raw.v_net, raw.fill_mode, raw.f_cross, raw.slope, raw.Pe, raw.tuning_mode, raw.filter_family
+    );
+    const ap = PhysicsEngine.getAPAdvice(d, raw.v_net, bounds, box);
+
+    ['player_summary', 'ribbon_card', 'crossover_advice', 'impedance_card', 'ap_advice', 'watermark']
+        .forEach(id => { document.getElementById(id).style.display = 'block'; });
+    document.getElementById('btn_export').style.display = 'block';
+    document.getElementById('report_timestamp').innerText = new Date().toLocaleString('zh-CN', { hour12: false });
+
+    onVolChange();
+    updateCrossRangeTip();
+    renderPlayerSummary(d, box, bounds, optimum, crossover, raw);
+    renderVolumeSection(d, box, bounds, optimum, raw);
+    renderCrossoverAdvice(d, box, crossover, raw);
+    renderImpedanceSection(d, box);
+    renderAPAdvice(ap);
+}
+
+function exportAnalysisImage() {
+    if (typeof html2canvas !== 'function') {
+        showInputFeedback('截图库 html2canvas 未加载（可能处于离线环境），请使用浏览器打印或系统截图保存。', true);
+        return;
+    }
+    const target = document.getElementById('capture_target');
+    const btn = document.getElementById('btn_export');
+    const prevTxt = btn.innerText;
+    btn.innerText = '正在生成长图...';
+    btn.disabled = true;
+    drawImpedanceCanvas(null);
+    html2canvas(target, { backgroundColor: '#141c24', scale: 2, useCORS: true })
+        .then(canvas => {
+            const link = document.createElement('a');
+            const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+            link.download = `车载中音逆向分析_V84_${ts}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        })
+        .catch(err => showInputFeedback(`导出图片失败：${err.message}`, true))
+        .finally(() => {
+            btn.innerText = prevTxt;
+            btn.disabled = false;
+        });
+}
+
+function initEngine() {
+    const toggleBox = document.getElementById('advanced_toggle');
+    const chk = document.getElementById('chk_advanced');
+    const panel = document.getElementById('advanced_panel');
+    chk.addEventListener('change', () => { panel.style.display = chk.checked ? 'grid' : 'none'; });
+    toggleBox.addEventListener('click', (e) => {
+        if (e.target === toggleBox || e.target.classList.contains('toggle-label')) {
+            if (e.target !== chk) {
+                chk.checked = !chk.checked;
+                chk.dispatchEvent(new Event('change'));
+            }
+        }
+    });
+
+    ['fs','vas','qts','re','pe','xmax','sd','qes','rg','qms','le','v_cad','v_driver','f_cross']
+        .forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', handleDriverEdit);
+            el.addEventListener('input', scheduleEval);
+        });
+    ['target_mode','tuning_mode','filter_family','slope','fill_mode','chk_show_sim_free','chk_show_sim_box','chk_semi_ind']
+        .forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('change', scheduleEval); });
+
+    bindZmaSlot('zma_free', 'free', 'legend_free');
+    bindZmaSlot('zma_boxA', 'boxA', 'legend_boxA');
+    bindZmaSlot('zma_boxB', 'boxB', 'legend_boxB');
+
+    document.getElementById('btn_clear_zma').addEventListener('click', () => {
+        measuredSlots.free = null;
+        measuredSlots.boxA = null;
+        measuredSlots.boxB = null;
+        document.getElementById('btn_clear_zma').style.display = 'none';
+        document.getElementById('legend_free').style.display = 'none';
+        document.getElementById('legend_boxA').style.display = 'none';
+        document.getElementById('legend_boxB').style.display = 'none';
+        executeEvaluation();
+    });
+
+    // 画布悬停十字准星交互
+    const impCanvas = document.getElementById('impedance_canvas');
+    impCanvas.addEventListener('mousemove', e => {
+        if (!impRenderCache) return;
+        const rect = impCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const padL = 48, padR = 18;
+        const plotW = Math.max(10, rect.width - padL - padR);
+        if (x < padL || x > padL + plotW) {
+            drawImpedanceCanvas(null);
+            return;
+        }
+        const ratio = (x - padL) / plotW;
+        const f = Math.pow(10, Math.log10(20) + ratio * (Math.log10(20000) - Math.log10(20)));
+        drawImpedanceCanvas(f);
+    });
+    impCanvas.addEventListener('mouseleave', () => drawImpedanceCanvas(null));
+
+    document.getElementById('filter_family').addEventListener('change', updateCrossRangeTip);
+    window.addEventListener('resize', scheduleEval);
     onVolChange();
     updateCrossRangeTip();
     executeEvaluation();
 }
 
-function renderDynamicRuler(gaugeScale) {
-    const { scaleMax, majorStep, minorStep } = gaugeScale;
-    const ruler = document.getElementById('dynamic_ruler');
-    ruler.dataset.scaleMax = String(scaleMax);
-    ruler.dataset.majorStep = String(majorStep);
-    ruler.innerHTML = '';
-    const totalMinors = Math.floor(scaleMax / minorStep + 1e-9);
-    for (let i = 0; i <= totalMinors; i++) {
-        const v = i * minorStep;
-        const pct = (v / scaleMax) * 100;
-        const isMajor = i % 2 === 0;
-        const label = Number(v.toFixed(8));
-        ruler.innerHTML += `
-            <div class="ruler-node" style="left: ${pct}%;">
-                <div class="${isMajor ? 'ruler-mark-major' : 'ruler-mark-minor'}"></div>
-                ${isMajor ? `<div class="ruler-val" style="color:#cbd5e1;">${label}L</div>` : ''}
-            </div>`;
-    }
-}
-
-function showInputFeedback(message, isError) {
-    const el = document.getElementById('input_feedback');
-    el.style.display = message ? 'block' : 'none';
-    el.innerText = message || '';
-    el.style.borderLeftColor = isError ? 'var(--danger)' : 'var(--warn)';
-    el.style.background = isError ? 'rgba(185,28,28,0.12)' : 'rgba(217,119,6,0.12)';
-    el.style.color = isError ? '#fca5a5' : '#fbbf24';
-    document.querySelectorAll('#player_summary,#ribbon_card,#crossover_advice,#ap_advice')
-        .forEach(node => node.classList.toggle('stale-results', Boolean(message && isError)));
-    document.getElementById('btn_export').disabled = Boolean(message && isError);
-}
-
-function showResults() {
-    ['player_summary','ribbon_card','crossover_advice']
-        .forEach(id => { document.getElementById(id).style.display = 'block'; });
-    document.getElementById('ap_advice').style.display = 'none';
-    document.getElementById('btn_export').style.display = 'block';
-    document.getElementById('watermark').style.display = 'block';
-    document.getElementById('report_timestamp').innerText = new Date().toLocaleString();
-}
-
-function formatStart(hz) { return hz === null ? '无通过点' : `${hz} Hz`; }
-function formatDefaultStart(hz) { return hz === null ? '未找到余量点' : `${hz} Hz`; }
-
-function renderPlayerSummary(v_net, box, bounds, crossSuggestion, driver, f_cross, tuningMode) {
-    const region = PhysicsEngine.getVolumeRegion(bounds, v_net);
-    const stateLabels = {
-        'no-solution': '固定保守参考在施工上限内不可达',
-        'opt-unreachable': '达到保守参考，完整推荐目标不可达',
-        'below-conservative': '低于保守参考（不等于损坏）',
-        transition: '保守参考与推荐窗口之间',
-        recommended: '符合所选容积规划参考',
-        diminishing: '超出推荐窗口，处于收益递减参考区',
-        'beyond-hard': '超出收益递减参考'
-    };
-    const lr24 = crossSuggestion.lr24;
-    const startText = lr24.defaultStart === null ? 'LR24 未找到留余量默认起点' : `建议从 LR24、${lr24.defaultStart} Hz 开始试调`;
-    const startNote = lr24.defaultNote;
-    const current = crossSuggestion.current;
-    const cfg = PhysicsEngine.CROSSOVER_CONFIG.response[tuningMode];
-    let issue = '当前设置满足已启用的模型条件；绿色不代表音质必然好，仍需实车验证。';
-    if (driver.qConsistent === false) issue = `Qts/Qes/Qms 组合不一致：由 Qes/Qms 推得 Qts≈${driver.expectedQts.toFixed(2)}，请先核对参数来源。`;
-    else if (!current.responsePass) {
-        if (current.response.maxDb > cfg.maxPeakDb && current.response.maxFreq >= f_cross * 0.9) issue = `谐振正峰已接近或进入通带（约 ${Math.round(current.response.maxFreq)} Hz）；提高斜率不能单独消除。`;
-        else issue = `当前高通与箱体的合成响应未通过：${current.failures.join('、')}。`;
-    } else if (current.displacementPass === false) issue = `当前功率下峰值位移约 ${current.exc.maxDisp.toFixed(2)} mm，超过本策略 ${Math.round(PhysicsEngine.CROSSOVER_CONFIG.displacementRatio[tuningMode] * 100)}%×Xmax 余量参考。`;
-    else if (!driver.largeSignalReady) issue = `当前只完成小信号频响分析；补充 ${driver.missingLargeSignal.join('、')} 后才能估算位移。`;
-    else if (current.defaultPass === false && lr24.defaultStart !== null) issue = '当前设置通过探索条件，但未全部满足默认点的额外余量；请查看同滤波器对照。';
-
-    document.getElementById('player_summary_grid').innerHTML = `
-        <div class="player-summary-item"><div class="player-summary-label">当前箱体状态</div><div class="player-summary-value">${v_net.toFixed(2)} L · Fc ${Math.round(box.Fc)} Hz</div><div class="player-summary-note">${stateLabels[region]}；Qtc ${box.Qtc.toFixed(2)}</div></div>
-        <div class="player-summary-item"><div class="player-summary-label">默认试调起点</div><div class="player-summary-value" style="color:#4ade80;">${startText}</div><div class="player-summary-note">${startNote}</div></div>
-        <div class="player-summary-item"><div class="player-summary-label">当前最主要的一项问题</div><div class="player-summary-value" style="font-size:0.8rem;">${issue}</div><div class="player-summary-note">红色表示不符合设定目标，不直接等于必然损坏。</div></div>`;
-}
-
-function renderCrossoverAdvice(crossSuggestion, v_net, f_cross, slope, tuningMode, family) {
-    const cfg = PhysicsEngine.CROSSOVER_CONFIG.response[tuningMode];
-    const ratio = PhysicsEngine.CROSSOVER_CONFIG.displacementRatio[tuningMode];
-    const defaultRatio = PhysicsEngine.CROSSOVER_CONFIG.defaultDisplacementRatio[tuningMode];
-    const defaultEarly = PhysicsEngine.CROSSOVER_CONFIG.defaultEarlyBoxMinDb[tuningMode];
-    const rows = crossSuggestion.rows.map(row => `<tr class="${row.family === family && row.slope === slope ? 'highlight' : ''}">
-        <td>${row.label}</td><td>${formatStart(row.responseStart)}</td>
-        <td>${crossSuggestion.smallSignalOnly ? '未启用' : formatStart(row.displacementStart)}</td>
-        <td>${formatStart(row.combinedStart)}</td><td>${formatDefaultStart(row.defaultStart)}</td>
-        <td>${row.limiting}${row.responseFailure ? `<br><small>${row.responseFailure}</small>` : ''}</td></tr>`).join('');
-    const lr24 = crossSuggestion.lr24;
-    const heading = lr24.defaultStart === null ? 'LR24 留余量默认起点：未找到（请查看分项原因）' : `默认 LR24 留余量试调起点：${lr24.defaultStart} Hz`;
-    const current = crossSuggestion.current;
-    const currentRow = crossSuggestion.rows.find(row => row.family === family && row.slope === slope);
-    const suggested = currentRow.defaultStart;
-    let frequencyCompare = '没有同滤波器的留余量默认点，不计算频差。';
-    if (suggested !== null) {
-        const delta = f_cross - suggested;
-        const octaves = Math.log2(f_cross / suggested);
-        frequencyCompare = Math.abs(delta) < 2.5 ? '当前频率与默认点相同' :
-            `当前比默认点${delta > 0 ? '高' : '低'} ${Math.abs(delta).toFixed(0)} Hz（${Math.abs(octaves).toFixed(2)} 个倍频程）`;
-    }
-    const suggestedCheck = currentRow.defaultCheck;
-    const dispCell = check => check && check.exc.available ? `${check.exc.maxDisp.toFixed(2)} mm` : '未启用';
-    const marginCell = check => check && Number.isFinite(check.inputMarginDb) ? `${check.inputMarginDb >= 0 ? '+' : ''}${check.inputMarginDb.toFixed(1)} dB` : '未启用';
-    document.getElementById('crossover_advice_content').innerHTML = `
-        <div class="analysis-block" style="margin-top:0; border-left-color:#10b981;"><b>${heading}</b><br>
-        当前实际 Vnet=${v_net.toFixed(2)} L，Fc=${Math.round(crossSuggestion.box.Fc)} Hz，Qtc=${crossSuggestion.box.Qtc.toFixed(2)}；调音目标：${PhysicsEngine.TUNING_LABELS[tuningMode]}。当前 ${Math.round(f_cross)} Hz / ${crossSuggestion.currentLabel}：频响${current.responsePass ? '通过' : '未通过'}，位移${current.displacementPass === null ? '未启用' : (current.displacementPass ? '通过' : '未通过')}。</div>
-        <div style="overflow-x:auto;"><table class="minvol-table" style="margin-top:10px; min-width:760px;"><thead><tr><th>滤波器</th><th>频响探索下限</th><th>位移探索下限</th><th>综合探索下限</th><th>留余量默认起点</th><th>主要限制 / 无点原因</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <div class="model-note"><b>LR24 计算说明：</b>${lr24.defaultNote}${crossSuggestion.smallSignalOnly ? ' 大信号模型未启用，所有默认点仅为小信号参考。' : ''}</div>
-        <div class="analysis-block"><b>当前策略与同滤波器建议对照</b>（${crossSuggestion.currentLabel}）<br>${frequencyCompare}
-            <div style="overflow-x:auto;margin-top:8px;"><table class="minvol-table" style="min-width:600px;"><thead><tr><th>指标</th><th>当前 ${Math.round(f_cross)} Hz</th><th>默认 ${suggested === null ? '—' : suggested + ' Hz'}</th></tr></thead><tbody>
-            <tr><td>标称点合成电平</td><td>${current.response.crossDb.toFixed(1)} dB</td><td>${suggestedCheck ? suggestedCheck.response.crossDb.toFixed(1) + ' dB' : '—'}</td></tr>
-            <tr><td>合成响应最大正峰</td><td>${current.response.positivePeakDb.toFixed(1)} dB</td><td>${suggestedCheck ? suggestedCheck.response.positivePeakDb.toFixed(1) + ' dB' : '—'}</td></tr>
-            <tr><td>等效输入下峰值位移</td><td>${dispCell(current)}</td><td>${dispCell(suggestedCheck)}</td></tr>
-            <tr><td>达到本策略位移余量前的等效输入功率余量</td><td>${marginCell(current)}</td><td>${marginCell(suggestedCheck)}</td></tr>
-            </tbody></table></div>
-            ${crossSuggestion.smallSignalOnly ? '缺少大信号参数，位移与输入余量不计算；频差和小信号频响仍可比较。' : '输入余量按峰值位移与输入电压成正比换算，仅对当前等效正弦模型有效。'}
-        </div>
-        <details class="model-details"><summary>模型判据与使用限制</summary><div class="model-note">${PhysicsEngine.slopeAdvice(current.response, f_cross, tuningMode)}<br>
-        探索阈值：Fc 处≤${cfg.fcMaxDb} dB、最大正峰≤${cfg.maxPeakDb} dB、标称点≤${cfg.crossMaxDb} dB、1.5×标称点的<b>箱体附加衰减</b>≥${cfg.earlyBoxMinDb} dB；位移≤${Math.round(ratio * 100)}%×Xmax。默认点额外要求箱体附加衰减≥${defaultEarly} dB、位移≤${Math.round(defaultRatio * 100)}%×Xmax。滤波器自身滚降单独列出。DSP 的 LR/BW 类型不等于最终声学响应具有同名斜率。</div></details>`;
-}
-
-function renderAPAdvice(ap, box) {
-    const section = document.getElementById('ap_advice');
-    const content = document.getElementById('ap_advice_content');
-    if (!ap.suggested) {
-        section.style.display = 'none';
-        content.innerHTML = '';
-        return;
-    }
-    section.style.display = 'block';
-    const baseline = `改造前密闭模型：Fc=${Math.round(box.Fc)} Hz、Qtc=${box.Qtc.toFixed(2)}；改造后须重新测量。`;
-    const area = ap.available
-        ? `总开孔面积先从 <b>${ap.areaMin.toFixed(1)}～${ap.areaMax.toFixed(1)} cm²</b>（Sd 的 15%～20%）做实验；等效单圆孔直径约 <b>${ap.diameterMin.toFixed(1)}～${ap.diameterMax.toFixed(1)} mm</b>。多孔时按面积总和计算。`
-        : '缺少有效 Sd，需实测确定开孔面积与声阻，不能直接套用通用孔径。';
-    content.innerHTML = `
-        <div class="analysis-block" style="margin-top:0;border-left-color:#f59e0b;"><b>适用原因</b><br>${ap.reasons.join('；')}。AP 可作为对照实验，但不保证达到原推荐窗口，也不等于必然改善。</div>
-        <div class="review-item"><div class="review-item-title"><span>① 开孔与声阻起点</span><span>经验实验值</span></div><div>${area}<br>开孔覆盖阻力毡或专用阻尼织物，并封堵其他非预期泄漏。它是<b>声阻孔</b>，不是低音反射管；不要套用导管长度调谐公式，也不要把 15%～20% Sd 当成通用成品尺寸。</div></div>
-        <div class="review-item"><div class="review-item-title"><span>② 每次只改一个变量</span><span>需要测量</span></div><div>先记录密闭状态的阻抗与近场频响，再依次比较开孔面积、织物层数或流阻。每轮重新测量阻抗峰和近场频响；AP 状态不能继续沿用密闭模型的 Fc/Qtc。</div></div>
-        <div class="review-item"><div class="review-item-title"><span>③ 无效时恢复密闭</span><span>保留回退方案</span></div><div>若阻抗峰、频响或大音量位移没有改善，应恢复密闭并比较：提高高通、接受较少向下延伸、增大实际净容积或更换单元。${baseline}</div></div>`;
-}
-
-function executeEvaluation() {
-    const num = id => {
-        const text = document.getElementById(id).value.trim();
-        return text === '' ? NaN : Number(text);
-    };
-    const Pe = num('pe');
-    const rawDriver = {
-        Fs: num('fs'), Vas: num('vas'), Qts: num('qts'), Re: num('re'),
-        Sd: num('sd'), Xmax: num('xmax'), Qes: num('qes'), Qms: num('qms'),
-        Rg: document.getElementById('rg').value.trim() === '' ? 0 : num('rg'), Pe
-    };
-    const f_cross = num('f_cross');
-    const slope = Number(document.getElementById('slope').value);
-    const filterFamily = document.getElementById('filter_family').value;
-    const fillMode = document.getElementById('fill_mode').value;
-    const targetMode = document.getElementById('target_mode').value;
-    const tuningMode = document.getElementById('tuning_mode').value;
-    const v_cad = num('v_cad'), v_driver = num('v_driver');
-    const driver_size = Number(document.getElementById('driver_size').value);
-    const errors = [];
-    [['Fs', rawDriver.Fs], ['Vas', rawDriver.Vas], ['Qts', rawDriver.Qts], ['DSP 高通', f_cross], ['倒模总容积', v_cad], ['单元及支架占位', v_driver]]
-        .forEach(([name, value]) => { if (!Number.isFinite(value)) errors.push(`${name}未填写或不是数字`); });
-    if (!PhysicsEngine.isPositive(rawDriver.Fs) && Number.isFinite(rawDriver.Fs)) errors.push('Fs 必须大于 0');
-    if (!PhysicsEngine.isPositive(rawDriver.Vas) && Number.isFinite(rawDriver.Vas)) errors.push('Vas 必须大于 0');
-    if (!PhysicsEngine.isPositive(rawDriver.Qts) && Number.isFinite(rawDriver.Qts)) errors.push('Qts 必须大于 0');
-    if (!(f_cross > 0) && Number.isFinite(f_cross)) errors.push('DSP 高通必须大于 0');
-    if (Number.isFinite(v_driver) && v_driver < 0) errors.push('单元及支架占位不能为负');
-    if (Number.isFinite(v_cad) && Number.isFinite(v_driver) && v_cad - v_driver <= 0.03) errors.push('实际净容积必须大于 0.03 L，并扣除单元、支架等全部占位');
-    [['Re', rawDriver.Re], ['Sd', rawDriver.Sd], ['Xmax', rawDriver.Xmax], ['Pe', Pe], ['Qes', rawDriver.Qes], ['Qms', rawDriver.Qms]]
-        .forEach(([name, value]) => { if (Number.isFinite(value) && value <= 0) errors.push(`${name} 如填写必须大于 0`); });
-    if (Number.isFinite(rawDriver.Rg) && rawDriver.Rg < 0) errors.push('Rg 不能为负；留空按 0 Ω');
-    if (errors.length) {
-        showInputFeedback(`${errors.join('；')}。以下结果为上一次有效计算，尚未更新。`, true);
-        return;
-    }
-
-    const v_net = v_cad - v_driver;
-    const bounds = PhysicsEngine.solveSystemBounds(rawDriver, f_cross, slope, fillMode, Pe, driver_size, targetMode);
-    const driver = PhysicsEngine.normalize(rawDriver);
-    const optimum = PhysicsEngine.solveOptimumVolume(driver, bounds, fillMode, f_cross, targetMode, slope, Pe, tuningMode, filterFamily);
-    const gaugeScale = PhysicsEngine.getGaugeScale(bounds, v_net, optimum);
-    renderDynamicRuler(gaugeScale);
-    showResults();
-    drawAdaptiveGauge(bounds, v_net, gaugeScale, targetMode, optimum);
-
-    const crossSuggestion = PhysicsEngine.analyzeCrossover(driver, v_net, fillMode, f_cross, slope, Pe, tuningMode, filterFamily);
-    renderPlayerSummary(v_net, crossSuggestion.box, bounds, crossSuggestion, driver, f_cross, tuningMode);
-    renderCrossoverAdvice(crossSuggestion, v_net, f_cross, slope, tuningMode, filterFamily);
-    renderAPAdvice(PhysicsEngine.getAPAdvice(driver, v_net, bounds, crossSuggestion.box), crossSuggestion.box);
-    showInputFeedback(driver.qConsistent === false ? `参数核对提示：Qes=${rawDriver.Qes}、Qms=${rawDriver.Qms} 对应 Qts≈${driver.expectedQts.toFixed(2)}，与输入 Qts=${rawDriver.Qts} 明显不一致；结果已计算，但请先核对参数。` : '', false);
-}
-
-function drawAdaptiveGauge(bounds, v_net, gaugeScale, targetMode, optimum) {
-    const v_scale_max = gaugeScale.scaleMax;
-    const canvas = document.getElementById('gradient_canvas');
-    const pointer = document.getElementById('pointer');
-    const pointerTxt = document.getElementById('pointer_txt');
-    const optimumMarker = document.getElementById('optimum_marker');
-    const optimumSummary = document.getElementById('optimum_summary');
-    const statusTag = document.getElementById('status_tag');
-    const tagRow = document.getElementById('status_tag_row');
-    const descBox = document.getElementById('analysis_text');
-    const boundsGrid = document.getElementById('bounds_grid');
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    const width = rect.width || 800;
-    const height = 28;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
-
-    // 指针、推荐点、刻度和渐变节点全部使用 v / scaleMax。
-    pointer.style.left = `${(v_net / v_scale_max) * 100}%`;
-    pointerTxt.innerText = `${v_net.toFixed(2)} L`;
-    if (optimum.volume === null) {
-        optimumMarker.style.display = 'none';
-        optimumSummary.innerHTML = `<b>推荐折中容积：</b>暂不输出。${optimum.reason}`;
-    } else {
-        optimumMarker.style.display = 'block';
-        optimumMarker.style.left = `${(optimum.volume / v_scale_max) * 100}%`;
-        optimumSummary.innerHTML = `<b>推荐折中容积：${optimum.volume.toFixed(2)} L</b>（${optimum.boundary}）<br>${optimum.reason}<br>实际计算：Fc=${optimum.box.Fc.toFixed(1)} Hz、Qtc=${optimum.box.Qtc.toFixed(2)}。这是当前规划下的工程折中，不是唯一物理最优或厂家指定容积。`;
-    }
-
-    const stops = PhysicsEngine.getGaugeStops(bounds, v_scale_max);
-    const gradient = ctx.createLinearGradient(0, 0, width, 0);
-    stops.forEach(stop => gradient.addColorStop(stop.offset, stop.color));
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, width, height);
-    if (!bounds.noSolution && !bounds.optUnreachable && (bounds.V_opt_max - bounds.V_opt_min) / v_scale_max < 0.015) {
-        const center = ((bounds.V_opt_min + bounds.V_opt_max) * 0.5 / v_scale_max) * width;
-        ctx.fillStyle = '#4ade80';
-        ctx.fillRect(center - 1, 0, 2, height);
-    }
-    const card = (color, title, value, desc) => `<div class="bound-card" style="border-left:3px solid ${color};"><div class="bound-card-title"><span style="color:${color};">●</span> ${title}</div><div class="bound-card-val" style="color:${color};">${value}</div><div class="bound-card-desc">${desc}</div></div>`;
-    const flagText = bounds.flags.length ? `<details class="model-details"><summary>容积窗口的计算备注</summary><div class="model-note">${bounds.flags.join('<br>')}</div></details>` : '';
-    document.getElementById('slope_table_wrap').innerHTML = `统一窗口由单元与填充假设决定，不随 DSP、斜率或功率移动。两种空间策略共用此窗口，只改变推荐折中点的位置；颜色不代表音质或机械安全。${flagText}`;
-
-    if (bounds.noSolution) {
-        statusTag.style.background = 'var(--danger)';
-        statusTag.innerText = '保守参考在施工上限内不可达';
-        tagRow.innerHTML = '<span class="status-pill" style="border-color:var(--danger);color:#ef4444;">仅指当前小信号参考</span><span class="status-pill">仍需查看频响与位移</span>';
-        boundsGrid.innerHTML = card('#b91c1c','保守参考下限','—','组合参考在施工上限内不可达。') + card('#16a34a','推荐下限','—','推荐目标不可达。') + card('#22c55e','推荐上限','—','当前无法确定。') + card('#d97706','收益递减参考','—','当前不适用。');
-        descBox.style.borderLeftColor = 'var(--danger)';
-        descBox.innerHTML = `<b>小信号参考：</b>施工上限内未达到保守参考，并非厂家限制或分频无解。${bounds.noReasons.join('；')}。<br><b>可试方案：</b>比较扩大容积、其他单元，或按下方方案实测 AP 声阻改造。`;
-        return;
-    }
-    if (bounds.optUnreachable) {
-        statusTag.style.background = 'var(--warn)';
-        statusTag.innerText = '推荐窗口在施工上限内不可达';
-        tagRow.innerHTML = '<span class="status-pill" style="border-color:var(--warn);color:#f59e0b;">保守参考仍可达</span><span class="status-pill">需另看当前频响与位移</span>';
-        boundsGrid.innerHTML = card('#b91c1c','保守参考下限',`${bounds.V_hard_min.toFixed(2)} L`,'工程参考，不是机械安全下限。') + card('#16a34a','推荐下限','—','Qtc≤0.90 且 Fc≤2×Fs 在施工上限内不可达。') + card('#22c55e','推荐上限','—','推荐目标不可达。') + card('#d97706','收益递减参考','—','当前不适用。');
-        descBox.style.borderLeftColor = 'var(--warn)';
-        descBox.innerHTML = `<b>参考说明：</b>${bounds.noReasons.join('；')}。<br><b>下一步：</b>查看实际频响与位移；必要时按下方方案实测 AP 声阻改造。`;
-        return;
-    }
-
-    boundsGrid.innerHTML = card('#b91c1c','保守参考下限',`${bounds.V_hard_min.toFixed(2)} L`,'Fc≤2.5×Fs 且 Qtc≤1.25；不是机械安全下限。') + card('#16a34a','推荐下限',`${bounds.V_opt_min.toFixed(2)} L`,'Qtc≤0.90 且 Fc≤2×Fs；两种空间策略共用此窗口。') + card('#22c55e','推荐上限',`${bounds.V_opt_max.toFixed(2)} L`,'Qtc、α 与施工上限共同形成的工程口径。') + card('#d97706','收益递减参考',`${bounds.V_hard_max.toFixed(2)} L`,'超过后 Fc/Qtc 仍会变化，只是收益趋缓。');
-    const region = PhysicsEngine.getVolumeRegion(bounds, v_net);
-    const pills = [];
-    if ((bounds.V_opt_max - bounds.V_opt_min) / v_scale_max < 0.015) pills.push('<span class="status-pill" style="border-color:var(--safe);color:#4ade80;">推荐窗口较窄，按范围理解</span>');
-    const regionPills = {
-        'below-conservative': '<span class="status-pill" style="border-color:var(--danger);color:#ef4444;">低于保守参考</span>',
-        transition: '<span class="status-pill" style="border-color:var(--warn);color:#f59e0b;">参考过渡区</span>',
-        recommended: '<span class="status-pill" style="border-color:var(--safe);color:#22c55e;">当前容积位于推荐窗口</span>',
-        diminishing: '<span class="status-pill" style="border-color:var(--warn);color:#f59e0b;">收益递减参考区</span>',
-        'beyond-hard': '<span class="status-pill" style="border-color:var(--danger);color:#ef4444;">超出收益递减参考</span>'
-    };
-    pills.push(regionPills[region]);
-    pills.push(`<span class="status-pill">推荐位置：${targetMode === 'space' ? '紧凑中位略小' : '极致中位略大'}</span>`);
-    tagRow.innerHTML = pills.join('');
-    const descriptions = {
-        'below-conservative': ['var(--danger)', '未达到保守小信号参考', `<b>当前容积：</b>${v_net.toFixed(2)} L，低于保守参考 ${bounds.V_hard_min.toFixed(2)} L。请查看实际频响、位移和下方 AP 实验方案。`],
-        transition: ['var(--warn)', '保守参考与推荐窗口之间', `<b>当前容积：</b>${v_net.toFixed(2)} L，达到保守参考但低于推荐窗口，属于空间与 Fc/Qtc 目标的取舍。`],
-        recommended: ['var(--safe)', '当前容积位于推荐窗口', `<b>当前容积：</b>${v_net.toFixed(2)} L，位于 ${bounds.V_opt_min.toFixed(2)}～${bounds.V_opt_max.toFixed(2)} L。绿色仅表示小信号容积参考，DSP、位移和实际音质需分别验证。`],
-        diminishing: ['var(--warn)', '超出推荐窗口', `<b>当前容积：</b>${v_net.toFixed(2)} L，高于推荐上限 ${bounds.V_opt_max.toFixed(2)} L。继续增容仍有变化，只是按当前口径收益趋缓。`],
-        'beyond-hard': ['var(--danger)', '超出收益递减参考', `<b>当前容积：</b>${v_net.toFixed(2)} L，已超出 ${bounds.V_hard_max.toFixed(2)} L 收益递减参考；色带与指针仍按真实比例显示。`]
-    };
-    const [color, title, html] = descriptions[region];
-    statusTag.style.background = color;
-    statusTag.style.color = '#fff';
-    statusTag.innerText = title;
-    descBox.style.borderLeftColor = color;
-    descBox.innerHTML = html;
-}
-
-function exportAnalysisImage() {
-    const target = document.getElementById("capture_target");
-    const btns = document.querySelector('.btn-group');
-    btns.style.display = 'none';
-
-    html2canvas(target, { backgroundColor: "#141c24", scale: 2 }).then(canvas => {
-        btns.style.display = 'grid';
-        const link = document.createElement('a');
-        link.download = `车载中音逆向分析报告_${new Date().toISOString().slice(0, 10)}.png`;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-    });
-}
-
-window.onload = initEngine;
+document.addEventListener('DOMContentLoaded', initEngine);
 </script>
 </body>
 </html>
